@@ -1,0 +1,47 @@
+"""Validated configuration without API calls, model loading, or filesystem writes."""
+
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, HttpUrl, SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Read environment variables before the optional UTF-8 .env file."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    groq_api_key: SecretStr | None = None
+    groq_model: str = Field(default="openai/gpt-oss-20b", min_length=1)
+    groq_temperature: float = Field(default=0, ge=0, le=2)
+    groq_max_tokens: int = Field(default=2048, gt=0)
+    groq_timeout_seconds: float = Field(default=60, gt=0)
+    qdrant_url: HttpUrl = HttpUrl("http://localhost:6333")
+    qdrant_collection: str = Field(default="synthetic_policies", min_length=1)
+    dense_model: str = Field(default="sentence-transformers/all-MiniLM-L6-v2", min_length=1)
+    sparse_model: str = Field(default="Qdrant/bm25", min_length=1)
+    reranker_model: str = Field(
+        default="cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", min_length=1
+    )
+    sqlite_path: Path = Path("data/processed/olist/olist.sqlite3")
+    policies_manifest: Path = Path("data/policies/manifest.json")
+    policies_registry: Path = Path("data/processed/policies/registry.sqlite3")
+    chunk_size: int = Field(default=1000, gt=0)
+    chunk_overlap: int = Field(default=150, ge=0)
+    chunk_separators: tuple[str, ...] = ("\n\n", "\n", " ", "")
+    retrieval_k: int = Field(default=5, ge=1, le=100)
+    sql_max_rows: int = Field(default=100, ge=1, le=10000)
+    sql_timeout_seconds: float = Field(default=5, gt=0)
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+
+    @model_validator(mode="after")
+    def validate_chunk_overlap(self) -> "Settings":
+        """Reject overlap that would prevent a chunker from advancing."""
+        if self.chunk_overlap >= self.chunk_size:
+            raise ValueError("chunk_overlap must be smaller than chunk_size")
+        if not self.chunk_separators or self.chunk_separators[-1] != "":
+            raise ValueError("chunk_separators must end with an empty character fallback")
+        return self

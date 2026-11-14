@@ -1,0 +1,3 @@
+# Offline development and document ingestion; no inference or embedding models.
+-e .[dev,documents]
+# Later, after milestone validation: python -m pip install -e ".[ai,dev]"

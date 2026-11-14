@@ -1,0 +1,40 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+
+# Python and tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Local datasets, databases, models and generated results
+data/raw/**
+data/processed/**
+*.sqlite*
+*.db
+models/
+.cache/
+logs/
+benchmarks/results/**
+!benchmarks/results/README.md
+*.log
+
+# Editor and OS files
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
