@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "company": "DemoShop",
+  "synthetic": true,
+  "documents": [
+    {"document_id": "policy-returns", "document_name": "Return Policy", "filename": "returns.md", "category": "returns", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-refunds", "document_name": "Refund Policy", "filename": "refunds.md", "category": "refunds", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-shipping", "document_name": "Shipping Policy", "filename": "shipping.md", "category": "shipping", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-delivery", "document_name": "Delivery Conditions", "filename": "delivery.md", "category": "delivery", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-cancellation", "document_name": "Cancellation Policy", "filename": "cancellation.md", "category": "cancellation", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-payments", "document_name": "Payment Policy", "filename": "payments.md", "category": "payments", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-support", "document_name": "Customer Support Policy", "filename": "support.md", "category": "support", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"},
+    {"document_id": "policy-warranty", "document_name": "Warranty Policy", "filename": "warranty.md", "category": "warranty", "version": "1.0.0", "language": "en", "effective_date": "2026-11-14"}
+  ]
+}
