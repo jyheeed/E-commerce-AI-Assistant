@@ -37,6 +37,8 @@ def test_environment_overrides_dotenv(tmp_path, monkeypatch):
     {"qdrant_url": "not-a-url"},
     {"groq_temperature": 3},
     {"chunk_separators": ("\n",)},
+    {"dense_model_revision": "main"},
+    {"dense_dimension": 0},
 ])
 def test_invalid_configuration_is_rejected(overrides):
     with pytest.raises(ValidationError):

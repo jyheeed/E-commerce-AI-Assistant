@@ -17,11 +17,25 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     groq_model: str = Field(default="openai/gpt-oss-20b", min_length=1)
     groq_temperature: float = Field(default=0, ge=0, le=2)
+    groq_response_language: Literal["auto", "fr", "en"] = "auto"
     groq_max_tokens: int = Field(default=2048, gt=0)
     groq_timeout_seconds: float = Field(default=60, gt=0)
+    groq_max_attempts: int = Field(default=2, ge=1, le=3)
+    groq_retry_delay_seconds: float = Field(default=0.25, ge=0, le=5)
+    rag_context_max_chars: int = Field(default=12000, ge=256, le=100000)
+    rag_diagnostics_enabled: bool = False
     qdrant_url: HttpUrl = HttpUrl("http://localhost:6333")
-    qdrant_collection: str = Field(default="synthetic_policies", min_length=1)
+    qdrant_collection: str = Field(default="synthetic_policies", pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    qdrant_timeout_seconds: float = Field(default=30, gt=0)
     dense_model: str = Field(default="sentence-transformers/all-MiniLM-L6-v2", min_length=1)
+    dense_model_revision: str = Field(
+        default="1110a243fdf4706b3f48f1d95db1a4f5529b4d41", pattern=r"^[0-9a-f]{40}$"
+    )
+    dense_dimension: int = Field(default=384, gt=0)
+    dense_max_sequence_length: int = Field(default=256, gt=0)
+    embedding_device: str = "cpu"
+    embedding_batch_size: int = Field(default=16, gt=0, le=256)
+    model_cache: Path = Path(".cache/models")
     sparse_model: str = Field(default="Qdrant/bm25", min_length=1)
     reranker_model: str = Field(
         default="cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", min_length=1

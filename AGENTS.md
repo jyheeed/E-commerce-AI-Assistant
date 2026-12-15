@@ -29,11 +29,15 @@
 - No external calls or model downloads on package import or in offline tests.
 - Future server diagnostics must use stderr; MCP stdio stdout is protocol-only.
 - Tests for functional changes must validate meaningful behavior; mock external APIs as needed.
-- Dependencies are declared in pyproject.toml. requirements.txt installs dev and documents extras.
+- Dependencies are declared in pyproject.toml. requirements.txt installs dev, documents, vector-tests and generation.
+- Heavy inference is in the retrieval extra; offline CI tests do not download models.
 - Document ingestion: MD/TXT/PDF -> LangChain chunks -> a separate SQLite revision registry.
 - Never use the Olist database as the ingestion registry. The full manifest is the active snapshot.
 - Preserve revision history; source/metadata changes require a semantic version bump.
-- No vectors exist yet; retired chunk IDs must be synchronized with Qdrant in phase 3C.
+- Dense indexing publishes verified Qdrant snapshots behind an atomic alias.
+- Reconcile all active chunks, not just the ingestion delta. Keep old collections for audit.
+- Search rejects registry/index mismatches and never mixes embedding model revisions.
+- Pin model revision and record dimension, token limit and inference-library versions.
 - AI extra is planned; do not claim full stack compatibility until resolved and tested.
 - Record measured outcomes and blockers in docs/PROGRESS.md; update plan and decisions.
 

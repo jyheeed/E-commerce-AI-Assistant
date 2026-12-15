@@ -3,11 +3,48 @@
 Projet AI Engineering de **Jihed Zouaghi et Eya Gharam** : assistant analytique
 sur les transactions Olist et les politiques d'une entreprise fictive.
 
-**État : phases 0–2 réalisées ; phase 3 en cours.** Le socle, l'import Olist et les
-analyses SQL de référence sont implémentés. Le corpus de politiques synthétiques,
-la lecture MD/TXT/PDF, le découpage et le registre de versions sont prêts.
-Le chat, les outils MCP et la recherche
-documentaire restent à développer.
+**État : phases 0–3 clôturées sur leurs critères convenus ; phase 4 préparée, à valider.**
+Le socle, l'import Olist et les
+analyses SQL de référence sont implémentés. Le corpus synthétique, l'ingestion,
+le registre de versions et la recherche dense Qdrant sont fonctionnels.
+L'adaptateur de génération LangChain/Groq est implémenté et validé en réel sur
+le scénario R05.1 de retour. Le chat et les outils MCP restent à développer.
+
+Audit de reprise du **19 novembre 2026** : **90 tests hors ligne réussis** après
+correction de la détection des snapshots denses incomplets ou altérés hors filtre.
+Le moteur Docker était inaccessible lors de cet audit ; la recherche Qdrant réelle
+n'a pas été revalidée pendant cet audit. Voir la
+[matrice de conformité et les preuves](docs/PROJECT_AUDIT.md), puis la
+[roadmap priorisée](docs/ROADMAP.md).
+
+Jalon **3D hors ligne** réalisé : contrat `AnswerDraft` → validation des citations
+→ `StructuredAnswer`, avec abstention et erreurs structurées. **137 tests réussis**,
+dont 47 nouveaux cas lors de R04a. Voir les
+[schémas, exemples et limites](docs/STRUCTURED_ANSWERS.md).
+
+**R04b réalisé** : prompt LangChain versionné, adaptateur Groq configurable,
+JSON Schema strict, contexte borné, erreurs/retries limités et validation
+obligatoire par `assemble_answer`. Le blocage initial de clé est résolu en R05.1.
+Voir [installation, tests et smoke test explicite](docs/GROQ_GENERATION.md).
+Validation locale actuelle : **214 tests réussis** ; Ruff et `pip check` passent.
+
+**R05.1 VALIDATED sur le scénario documentaire** : Qdrant réel (32 points),
+modèle dense en cache et Groq réels. Après diagnostic d'un extrait reformaté,
+le modèle sélectionne désormais un UUID de passage ; l'application conserve
+exactement sa source et la valide. Retest : `answered`, 14 jours calendaires,
+citation RET-01 v1.0.0. La qualité linguistique et la faithfulness globale restent
+à évaluer ; voir [les preuves et limites](docs/R05_VALIDATION.md).
+
+Clôture : [rapport et matrice académique](docs/PHASE3_CLOSURE.md),
+[plan retrieval de phase 4](docs/PHASE4_PLAN.md),
+[conception SQL/MCP/agent de phase 5](docs/AGENT_DESIGN.md) et
+[checkpoint Git proposé](docs/GIT_CHECKPOINT.md). L'ordre phase 4 retrieval /
+phase 5 agent est conservé. Aucune implémentation majeure de phase 4 commencée.
+
+La présentation FR/EN expose un avis de démonstration calculé depuis les citations
+canoniques. Le prompt v3 précise langue et concision ; sa qualité réelle reste
+UNVERIFIED, sans nouvel appel Groq lors de la clôture. `GROQ_RESPONSE_LANGUAGE`
+accepte `auto`, `fr` ou `en` ; le script de vérification propose `--language fr|en`.
 
 ## Prérequis
 
@@ -37,7 +74,8 @@ venv Python 3.12.10 existe déjà ; son exécution nécessite un accès WindowsA
 que le bac à sable Codex peut bloquer.
 
 `pyproject.toml` centralise les dépendances. `requirements.txt` installe le socle,
-les outils de développement et l'extra `documents` (pypdf et splitters LangChain).
+les outils de développement, l'extra `documents` (pypdf et splitters LangChain)
+et le client Qdrant pour les tests hors ligne, sans modèle d'embeddings.
 L'extra `ai` décrit la pile des prochaines phases :
 
 ```powershell
@@ -46,9 +84,10 @@ L'extra `ai` décrit la pile des prochaines phases :
 ```
 
 Les plages de versions ne constituent pas un verrouillage exact. Un fichier
-`requirements-phase1.lock.txt` conserve le relevé initial. Le relevé actuel est
-`requirements-phase3b.lock.txt` : réinstaller avec
-`pip install -r requirements-phase3b.lock.txt`, puis `pip install --no-deps -e .`.
+`requirements-phase1.lock.txt` et `requirements-phase3b.lock.txt` conservent les relevés
+précédents. Le relevé actuel est `requirements-phase3c.lock.txt`. Installer d'abord
+PyTorch CPU comme indiqué dans [le guide dense](docs/DENSE_RETRIEVAL.md), puis utiliser
+`pip install -r requirements-phase3c.lock.txt` et `pip install --no-deps -e .`.
 Ces relevés ont été générés sur Windows/Python 3.12 ; la reproduction distante
 reste à confirmer. La pile IA complète reste à résoudre et tester.
 
@@ -60,8 +99,8 @@ docker compose up -d qdrant
 Invoke-RestMethod http://localhost:6333/healthz
 ```
 
-Le démarrage télécharge l'image si nécessaire ; il n'est pas exécuté pendant ce
-jalon. Qdrant est exposé uniquement sur l'interface locale, port 6333, et persiste
+Le démarrage télécharge l'image si nécessaire ; il a été vérifié pendant le jalon 3C.
+Qdrant est exposé uniquement sur l'interface locale, port 6333, et persiste
 dans un volume Docker. L'image est versionnée et configurable via `.env`.
 Si le port change, adaptez aussi `QDRANT_URL`. `docker compose down` arrête le service
 en conservant le volume. Ne supprimez pas le volume sans décision explicite.
@@ -131,6 +170,25 @@ Le corpus actuel donne 32 chunks ; une seconde ingestion les réutilise sans dou
 Les PDF scannés sans texte et chiffrés sont refusés ; aucun OCR n'est implémenté.
 Ces scripts ne créent pas d'index vectoriel. Pour comprendre les règles de versions,
 la provenance et la suite, lire [le parcours RAG](docs/RAG_WALKTHROUGH.md).
-La prochaine étape ajoutera embeddings et Qdrant, puis les réponses citées avec Groq.
+## Recherche dense : retrouver les preuves
+
+Installer l'extra `retrieval` après PyTorch CPU, puis :
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -e '.[dev,documents,retrieval]'
+docker compose up -d qdrant
+& .\.venv\Scripts\python.exe scripts/index_policies.py --download-model
+& .\.venv\Scripts\python.exe scripts/search_policies.py 'How long do I have to request a return?' --k 3
+```
+
+Le premier téléchargement est explicite ; les recherches lisent ensuite le cache.
+Le corpus donne 32 passages en 384 dimensions. Le script retourne leurs textes,
+scores cosinus et citations, sans rédiger de réponse. Un index obsolète est refusé :
+réingérer puis relancer `index_policies.py` après une modification des sources.
+Les anciennes collections sont conservées pour l'audit et exclues de la recherche
+active par bascule d'alias. Voir [le guide et les résultats observés](docs/DENSE_RETRIEVAL.md).
+L'adaptateur de réponses citées LangChain/Groq est désormais implémenté ; voir
+[la procédure et les limites](docs/GROQ_GENERATION.md). La prochaine étape R05
+validera une génération réelle, actuellement UNVERIFIED faute de clé locale.
 
 Référence pédagogique : [AI-Engineering-Course](https://github.com/Nadjib23/AI-Engineering-Course).

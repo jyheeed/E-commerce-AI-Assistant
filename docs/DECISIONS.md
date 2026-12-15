@@ -122,3 +122,215 @@ Documentation primaire consultée lors de l'implémentation :
 Versions réellement installées/testées : langchain-text-splitters 1.1.3, pypdf 6.21.4.
 Le relevé exact est conservé dans `requirements-phase3b.lock.txt` ; le reste de la
 pile IA n'est pas encore installé ou validé.
+
+## ADR-009 — Embeddings fixés et snapshots Qdrant publiés atomiquement
+
+La phase 3C utilise Sentence Transformers local CPU. Le modèle all-MiniLM-L6-v2
+est fixé à la révision Hugging Face `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`.
+Les vecteurs normalisés ont 384 dimensions ; la limite configurée de 256 tokens
+est vérifiée avant encodage pour refuser une troncature silencieuse. Le chargement
+est lazy et réutilisé par instance. Les téléchargements sont explicites ; les
+recherches utilisent le cache local sans jeton d'authentification.
+
+L'extra `retrieval` installe l'inférence ; `vector-tests` ajoute seulement le client
+Qdrant aux dépendances des tests hors ligne. Le client est limité à la série 1.15
+pour correspondre au serveur 1.15.5. Torch CPU a été installé depuis son index
+officiel. Le relevé Windows complet est `requirements-phase3c.lock.txt`.
+
+Le snapshot inclut le texte et les métadonnées exactes des chunks actifs ainsi que
+la configuration et les versions de l'encodeur. Une nouvelle collection est remplie
+et vérifiée avant de publier un alias Qdrant en une seule opération. Les anciennes
+collections restent conservées pour audit. Elles ne sont plus recherchées par
+l'alias actif ; aucune suppression destructive n'est automatique.
+
+La recherche vérifie la cohérence du registre avant/après la requête et la provenance
+de chaque résultat. Il n'y a pas de transaction distribuée ou verrou multi-indexeurs ;
+le scénario local procède avec un seul indexeur à la fois. La similarité cosinus
+ne constitue pas une confiance en la réponse ; l'abstention reste à traiter en 3D.
+
+Références primaires consultées :
+- [Révision du modèle sur Hugging Face](https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2)
+- [SentenceTransformer](https://www.sbert.net/docs/package_reference/sentence_transformer/model.html)
+- [Collections et alias Qdrant](https://qdrant.tech/documentation/manage-data/collections/)
+
+Trois exemples réels anglais ont retrouvé les sections attendues dans le top 3,
+avec la section générale de remboursement au deuxième rang. Ce sont des essais
+fonctionnels sélectionnés à la main, pas le benchmark académique complet.
+
+## 19 novembre 2026 — Vérifier tout le snapshot lors de la recherche
+
+L'audit a reproduit quatre cas où un résultat valide masquait un passage supprimé,
+ajouté ou modifié ailleurs dans la collection, y compris pendant une requête.
+La vérification de l'alias et des seuls hits ne suffisait donc pas à garantir
+l'accord entre registre et index.
+
+La recherche compare désormais tous les identifiants et payloads au snapshot
+attendu, ainsi que le schéma vectoriel, avant encodage et après la requête.
+Elle refuse l'anomalie sans réparer ni supprimer une collection automatiquement.
+Les quatre régressions échouaient avant correction ; les 90 tests passent après.
+
+Ce contrôle lit deux fois les payloads complets : coût linéaire accepté pour
+32 passages, à mesurer avant montée en charge. Il ne recalcule pas les vecteurs
+et n'apporte pas de transaction distribuée. L'indexeur reste unique et les
+collections publiées doivent rester immuables. Le moteur Docker arrêté empêche
+la revalidation du serveur réel pendant cette session.
+
+L'architecture et l'ordre des phases restent inchangés. La roadmap propose le
+MVP avant les enrichissements ; tout changement d'ordre des phases nécessitera
+validation. Voir [l'audit](PROJECT_AUDIT.md) et [la roadmap](ROADMAP.md).
+
+## 19 novembre 2026 — Contrat 3D hors ligne, sans fournisseur
+
+La mission autorise uniquement représentation, assemblage et validation des
+réponses documentaires. Nous ajoutons `rag/models.py` et `rag/answers.py` au
+package existant, sans extra, modèle, service ou architecture parallèle.
+
+Le fournisseur futur produira `AnswerDraft`, avec claims de citations. L'application
+fournira indépendamment les chunks actifs complets et le contrat embeddings.
+`assemble_answer` recalcule le snapshot avec la fonction existante et vérifie tous
+les hits, puis autorise seulement les citations de ces hits. Les claims ne font
+jamais autorité pour reconstruire une source. Le texte, document/version,
+page/section et extrait exact doivent être cohérents ; sinon l'assemblage échoue.
+
+Les références affichées sont dérivées de `citation_for` et de la provenance
+canonique. Déduplication après validation par `(chunk_id, quote)`, tri lexical et
+numérotation stable ; les champs libres d'affichage d'un hit ne sont pas utilisés.
+Les états réponse/abstention/erreur ont des invariants distincts et des codes
+d'erreur bornés. La sortie sérialisée peut être relue et ses invariants internes
+recontrôlés ; cela ne remplace pas une réautorisation contre le registre.
+
+La validation technique n'est pas une preuve de faithfulness. Le snapshot complet
+est reparcouru localement sans appel Qdrant supplémentaire ; aucun coût de service
+n'est inventé. Le guide propose un protocole de mesure avant éventuelle mise en
+cache immuable avec invalidation contrôlée.
+
+Résultats : 47 nouveaux tests hors ligne passent, suite complète à 137 tests.
+Groq/LangChain génération, retries fournisseur, MCP, agent et UI restent les
+prochains jalons. Voir [STRUCTURED_ANSWERS.md](STRUCTURED_ANSWERS.md).
+
+## 19 novembre 2026 — R04b : LangChain/Groq et assemblage obligatoire
+
+Ajouter un extra `generation` indépendant de la pile `ai` complète, avec
+langchain-groq 1.2.1, SDK groq 1.7.0 et langchain-core >=1.8.2,<2. Résolution
+à blanc puis installation locale réussies ; core installé en 1.8.3. Les anciens
+locks restent des relevés historiques. Aucune compatibilité de la pile IA
+complète ou d'une reconstruction distante n'est déduite de cette étape.
+
+Le prompt LangChain `documentary-fr-v1` sépare instructions système et contexte
+documentaire JSON non fiable. Conserver un préfixe de passages complets sous
+budget, dans l'ordre, et réduire le sous-ensemble autorisé à la citation aux seuls
+passages transmis. Ne pas tronquer les preuves et ne pas placer de Settings ou
+secret dans le contexte. Les politiques synthétiques restent explicitement fictives.
+
+Utiliser `with_structured_output(..., method="json_schema", strict=True,
+include_raw=True)` avec transport minimal : toutes propriétés requises, pas de
+defaults implicites, localisations nullables. Convertir vers `AnswerDraft` puis
+appeler le validateur canonique existant ; aucune nouvelle logique concurrente de
+validation des références. Prévalider aussi avant divulgation et revérifier le
+registre après la latence LLM. Une citation invalide rejette la réponse entière.
+
+Le modèle par défaut `openai/gpt-oss-20b` est toujours annoncé compatible strict
+dans la documentation officielle consultée. L'inspection du code installé montre
+que langchain-groq 1.2.1 retire strict=True pour les noms autres que GPT-OSS 20B
+et 120B. Refuser les autres modèles avant appel au lieu d'accepter ce repli
+silencieux. Le réglage reste configurable entre ces modèles vérifiés ; extension
+soumise à preuve de la requête transmise et compatibilité documentée.
+
+Le SDK ne retente pas (`max_retries=0`). Le pipeline possède un budget explicite
+1–3, par défaut 2, uniquement pour timeout, connexion, 429 et 5xx. Pas de réparation
+des citations ni de retry des erreurs de format, d'authentification ou de requête.
+Absence de preuves et erreurs techniques ont des états distincts. Retourner des
+catégories fixes et seulement les compteurs d'usage disponibles ; désactiver
+le tracing LangSmith dans l'invocation. Les références d'affichage restent calculées.
+
+L'ajout optionnel `StructuredAnswer.generation` conserve les usages R04a existants.
+Les tests utilisent le vrai parseur LangChain et SDK Groq via HTTP simulé et
+Qdrant en mémoire ; 47 nouveaux tests, 184 tests totaux passent. Aucun résultat
+réel n'est inféré des mocks. Le script de smoke réel exige --run, force une seule
+tentative et refuse téléchargements/réindexations implicites. Son précontrôle
+signale `UNVERIFIED/groq_key_absent` ; aucune génération réelle effectuée.
+
+Une citation valide ne prouve toujours pas la faithfulness ni la résistance
+sémantique aux injections. Sources, configuration et limites dans
+[GROQ_GENERATION.md](GROQ_GENERATION.md). Prochain jalon : R05, puis validation
+de clôture de la phase 3 avant phase 4.
+
+## 19 novembre 2026 — R05 : ne pas charger une clé depuis le modèle versionné
+
+La clé annoncée comme configurée n'est pas disponible dans Settings : `.env` et
+la variable du processus sont absents ; seule `.env.example` a une valeur non vide.
+Conserver la frontière existante : le modèle versionné n'est pas une source de
+secrets pour l'application. Aucun repli automatique et aucune copie de clé par
+l'agent, conformément à l'interdiction utilisateur de modifier les secrets.
+L'utilisateur configure lui-même `.env` local et confirme la disponibilité.
+
+Remettre l'infrastructure en service est autorisé par R05 : Docker Desktop puis
+Qdrant ont été démarrés après autorisation, sans suppression de volume/collection.
+Le serveur et le modèle dense réels sont validés sur le scénario documentaire.
+Le script --run a néanmoins arrêté la génération avant API, clé missing.
+
+Classer la tentative R05 **BLOCKED**, pas VALIDATED/PARTIAL : zéro requête Groq,
+aucune réponse réelle, malgré Qdrant opérationnel et 184 tests hors ligne réussis.
+Les preuves d'infrastructure et de génération sont conservées séparément dans
+des rapports locaux ignorés ; le rapport lisible est
+[R05_VALIDATION.md](R05_VALIDATION.md). Aucun défaut de code justifiant un
+affaiblissement des citations ou une répétition d'appel n'a été constaté.
+
+## 19 novembre 2026 — R05.1 : sélectionner des passages canoniques, pas retaper leurs extraits
+
+La cause ne pouvait pas être déduite des seuls compteurs du premier échec, dont
+le brouillon était perdu. Ajouter des diagnostics sûrs avant de changer le prompt :
+codes d'erreur internes bornés, exposition facultative via --diagnostics, aucun
+prompt/brouillon brut. Les messages et contrôles existants sont préservés.
+
+Après autorisation de deux appels maximum, le diagnostic réel a confirmé : HTTP
+200, mêmes UUID dans contexte et hits, métadonnées conformes ; seul l'extrait
+échoue (`excerpt_mismatch`), avec égalité après réduction d'espacement. La
+validation exacte a donc correctement refusé une transcription différente du modèle.
+
+Ne pas normaliser les citations pour les faire passer. Le protocole transport v2
+demande seulement l'UUID d'un passage complet. L'application résout cette sélection
+dans les seuls hits transmis, conserve leur texte intégral et métadonnées, puis
+utilise toujours le validateur contre le snapshot indépendant. Les anciens champs
+d'extrait et métadonnées libres sont refusés, pas ignorés ou réparés. La citation
+complète reste vérifiable, avec une granularité de passage plutôt que de sous-extrait.
+
+Ce choix traite la tâche de recopie mécanique démontrée défaillante. Il ne prouve
+ni l'entailment de la réponse ni la qualité de langue. Un identifiant inconnu ou
+non transmis reste refusé ; versions, page, extrait et snapshot des AnswerDraft
+restent stricts. Aucun changement d'architecture ou de dépendance.
+
+Après 198 tests réussis, le second appel réel a répondu 14 jours calendaires et
+cité RET-01 exactement, HTTP 200 et assemble_answer observé. Les deux appels
+autorisés sont consommés ; pas de troisième appel pour corriger le style français
+ou l'absence de mention fictive, conservés comme limites. Voir le rapport R05.
+
+## 19 novembre 2026 — Clôture fonctionnelle et présentation fondée sur la provenance
+
+Clôturer la phase 3 sur ses critères existants, pas sur des conditions ajoutées
+après sa réalisation. Les preuves du scénario réel v2 et les tests offline sont
+distingués de l'évaluation scientifique et de la conformité globale du projet.
+L'utilisateur confirme phase 4 retrieval, phase 5 SQL/MCP/agent ; préparation
+architecturale autorisée, implémentation majeure toujours à valider.
+
+L'indication synthétique ne doit pas dépendre du modèle. Une vue de présentation
+séparée calcule l'avis depuis les métadonnées des citations validées ; elle conserve
+corps, statuts et références canoniques. Aucune nouvelle validation concurrente,
+aucune normalisation ou réparation des références ; le validateur est inchangé.
+La future UI devra utiliser la vue ou dériver le même indicateur de provenance.
+
+Le prompt v3 précise langue et concision, sans réécrire les réponses historiques.
+Préférence auto/fr/en et présentation FR/EN explicites ; les tests vérifient le
+câblage et les états, pas la qualité réelle du LLM. Aucun nouvel appel Groq.
+214 tests passent. La preuve réelle R05.1 reste une preuve du prompt v2.
+
+Une copie de clé dans le modèle public .env.example a été retirée, avec .env
+local inchangé et sans afficher sa valeur. Les fichiers candidats sont revérifiés
+avant toute proposition de publication ; aucune clé ou preuve brute destinée à Git.
+Les checkpoints proposés décrivent l'état actuel, sans falsifier les dates des jalons.
+
+Préparer R10 avant l'index sparse : le contrat dense actuel et son fingerprint
+ne prouvent pas un index hybride. Préserver le dense, les anciennes collections,
+les UUID, filtres et refus de mismatch pendant la future extension. La phase 5
+exigera SELECT parsé, allowlist, authorizer et limites avant exposition MCP, puis
+un vrai client/protocole et un graphe borné. Aucun de ces outils n'est ajouté ici.

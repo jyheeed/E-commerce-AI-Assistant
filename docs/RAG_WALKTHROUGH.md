@@ -1,8 +1,8 @@
 # Comprendre la construction du RAG
 
-État actuel : **3A et 3B réalisés**. Les documents sont chargés, découpés et suivis
-dans un registre local. La recherche vectorielle (3C) et les réponses Groq (3D)
-restent à développer. Le récit de 3A ci-dessous explique les fondations initiales.
+État actuel : **3A, 3B et 3C réalisés**. Les documents sont chargés, découpés, suivis
+dans un registre et recherchables dans Qdrant. Les réponses Groq (3D) restent à
+développer. Le récit de 3A ci-dessous explique les fondations initiales.
 
 ## Pourquoi une seconde source ?
 
@@ -23,8 +23,8 @@ flowchart LR
 ```
 
 Ce schéma est la cible. **3A** a réalisé les sources et la lecture Markdown ;
-**3B** ajoute PDF/TXT, chunks et historique. Aucun index vectoriel ni génération
-de réponse n'est encore implémenté.
+**3B** ajoute PDF/TXT, chunks et historique ; **3C** ajoute embeddings et index.
+La génération de réponse n'est pas encore implémentée.
 
 ## Les sources créées
 
@@ -185,5 +185,75 @@ synchronisation vectorielle et ne prouve aucune suppression dans Qdrant. En 3C,
 il faudra réconcilier le contenu Qdrant avec l'ensemble complet des IDs actifs,
 afin de pouvoir reprendre après une erreur ou une ingestion hors connexion.
 
+## Étape 3C — Recherche dense vérifiée
+
+Ce mécanisme est désormais implémenté sous forme de snapshots Qdrant et d'un alias
+actif. Le modèle local transforme les passages et la question en vecteurs de 384
+dimensions. La recherche renvoie les passages similaires avec leurs preuves, sans
+encore synthétiser de réponse. Voir [DENSE_RETRIEVAL.md](DENSE_RETRIEVAL.md) pour les
+commandes, les contrôles de versions et les résultats réellement observés.
+
 BM25, recherche hybride et reranking restent en phase 4. Le protocole MCP et le
 routage SQL/RAG/mixte viendront ensuite. Chaque maillon sera testé séparément.
+
+## Étape 3D — Contrat de réponse et citations hors ligne
+
+La couche `rag/` est implémentée et testée : un brouillon `AnswerDraft` contient
+un texte et des claims de citations, jamais des preuves faisant autorité.
+`assemble_answer` les compare aux passages réellement récupérés, au registre
+actif complet fourni par l'application et au contrat embeddings attendu.
+La réponse structurée conserve la provenance existante et calcule ses références
+d'affichage à partir des chunks canoniques. Les références inconnues, versions,
+pages, extraits et snapshots incohérents sont refusés ; les doublons valides sont
+normalisés. Sans preuve suffisante, le brouillon peut déclarer une abstention.
+
+Les 47 nouveaux tests sont entièrement hors ligne. Il ne s'agit pas encore d'une
+génération : l'intégration LangChain/Groq reste le prochain jalon. Une citation
+valide techniquement ne prouve pas la fidélité sémantique du texte. Voir les
+[contrats, exemples et limites](STRUCTURED_ANSWERS.md).
+
+## R04b — Adaptateur LangChain/Groq
+
+Le pipeline peut maintenant demander un brouillon à un fournisseur injectable.
+Il réutilise la recherche dense et ses filtres, valide les preuves avant envoi,
+limite le contexte sans tronquer les passages, puis utilise un prompt LangChain
+et un JSON Schema strict Groq. Le schéma de transport exige toutes les métadonnées
+de citation, même les localisations nulles ; sa conversion en `AnswerDraft` est
+suivie obligatoirement de `assemble_answer`.
+
+Une citation inventée rejette la réponse entière ; une erreur réseau/quota reste
+distincte d'un manque de preuves. Seuls réseau, timeout, 429 et 5xx sont retentés,
+dans un budget de 1 à 3 tentatives, sans retries SDK supplémentaires. Le registre
+complet est revérifié après génération pour détecter une mutation concurrente.
+
+Les tests font fonctionner ChatGroq et son parseur sur un HTTP simulé, avec
+Qdrant en mémoire pour les parcours intégrés. Aucun test ne constitue un appel
+Groq réel. Le précontrôle réel a constaté l'absence de clé : **UNVERIFIED**.
+Voir [la configuration, le prompt et la procédure R05](GROQ_GENERATION.md).
+
+## R05.1 — Pourquoi sélectionner un passage plutôt que retaper sa citation
+
+Un appel Groq réel a produit des identifiants et métadonnées corrects mais un
+extrait dont les espaces/retours à la ligne différaient de la source. Le contrôle
+exact l'a justement rejeté. Le diagnostic est désormais précis et optionnel ;
+aucune normalisation tolérante du validateur n'a été ajoutée.
+
+Le transport v2 fait sélectionner l'UUID d'un passage complet. L'application
+résout cet UUID uniquement dans les preuves transmises et reprend le texte
+canonique inchangé avant `assemble_answer`. Les références inconnues ou hors
+contexte restent interdites ; un snapshot modifié reste rejeté. Le retest réel
+répond 14 jours calendaires et cite RET-01 v1.0.0. Les limites linguistiques et de
+faithfulness sont conservées dans [le rapport](R05_VALIDATION.md).
+
+## Clôture — présentation et suite
+
+Les critères convenus de phase 3 sont satisfaits et la clôture est documentée dans
+[PHASE3_CLOSURE.md](PHASE3_CLOSURE.md), avec matrice académique et limites.
+La vue de présentation affiche un avis de démonstration issu des métadonnées
+canoniques, sans dépendre d'une phrase écrite par le LLM. Le prompt v3 précise
+langue et concision ; ses tests sont hors ligne, sans nouveau résultat réel prétendu.
+
+La phase 4 reste celle du retrieval avancé, conformément au choix utilisateur.
+Le prochain incrément recommandé est R10 (contrats d'inférence/snapshot), puis
+préparation R09 et BM25 R11a. La conception des outils SQL, du vrai MCP et du
+graphe est préparée en phase 5, pas implémentée pendant cette mission.
