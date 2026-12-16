@@ -13,11 +13,14 @@ from ecommerce_assistant.rag.answers import CitationValidationError, assemble_an
 from ecommerce_assistant.rag.groq import DraftProvider, GroqDraftProvider, ProviderFailure
 from ecommerce_assistant.rag.models import AnswerDraft, GenerationMetadata, StructuredAnswer
 from ecommerce_assistant.rag.prompts import PROMPT_VERSION, context_json
+from ecommerce_assistant.retrieval.advanced import AdvancedPolicyRetrievalService
 from ecommerce_assistant.retrieval.dense import (
     DensePolicyIndex,
     PolicySearchRequest,
     PolicySearchResponse,
+    RetrievalMethod,
 )
+from ecommerce_assistant.retrieval.hybrid import PolicyRetrievalService
 
 
 def generate_answer(
@@ -102,11 +105,22 @@ def generate_answer(
 
 
 def answer_question(
-    request: PolicySearchRequest, *, index: DensePolicyIndex, registry_path: Path,
-    settings: Settings, provider: DraftProvider | None = None,
+    request: PolicySearchRequest, *,
+    index: DensePolicyIndex | PolicyRetrievalService | AdvancedPolicyRetrievalService,
+    registry_path: Path, settings: Settings, provider: DraftProvider | None = None,
+    method: RetrievalMethod = "dense", rewrite: bool = False,
 ) -> StructuredAnswer:
-    """Use existing dense retrieval and its filters, then read the full active registry."""
-    retrieval = index.search(registry_path, request)
+    """Use existing retrieval services and the one canonical answer-assembly pipeline."""
+    if isinstance(index, AdvancedPolicyRetrievalService):
+        retrieval = index.search(registry_path, request, method=method, rewrite=rewrite)
+    elif rewrite:
+        raise ValueError("Query rewriting requires AdvancedPolicyRetrievalService")
+    elif isinstance(index, PolicyRetrievalService):
+        retrieval = index.search(registry_path, request, method=method)
+    elif method == "dense":
+        retrieval = index.search(registry_path, request)
+    else:
+        raise ValueError("Sparse and hybrid methods require PolicyRetrievalService")
     answer = generate_answer(
         retrieval, active_chunks=read_active_chunks(registry_path),
         embedding=index.embedder.spec, settings=settings, provider=provider,

@@ -26,7 +26,8 @@ def presentation_context():
     chunks = tuple(c for d in corpus.documents for c in chunk_policy(d, ChunkingConfig()))
     spec = EmbeddingSpec(model_id="offline", revision="offline", dimension=3,
                          max_sequence_length=1000, encoder_version="test",
-                         torch_version="test", device="cpu")
+                         torch_version="test", transformers_version="test",
+                         tokenizers_version="test", device="cpu")
     chunk = next(c for c in chunks if c.metadata.section_id == "RET-01")
     response = PolicySearchResponse(query="Return deadline?", embedding=spec,
                                     snapshot=snapshot_fingerprint(chunks, spec), hits=(

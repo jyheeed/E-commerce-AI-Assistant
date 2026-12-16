@@ -151,7 +151,7 @@ couverture limitée, MISSING du code absent et UNVERIFIED une exécution non con
 La conformité académique globale reste incomplète : la clôture de phase 3 ne
 signifie pas que MCP, agent, UI et benchmarks sont livrés.
 
-## Git et risques conservés
+## Git et risques conservés — situation à la clôture du 19 novembre
 
 L'audit a détecté une copie de clé dans `.env.example`, fichier candidat public.
 Ce champ a été remis à vide sans afficher sa valeur ; `.env` est resté identique
@@ -163,6 +163,18 @@ Un scan par clé courante/motifs n'est pas un détecteur universel de secrets.
 Le dépôt n'est pas encore prêt à être déclaré publié : les jalons 3C et suivants
 restent non commités. [GIT_CHECKPOINT.md](GIT_CHECKPOINT.md) propose une sélection
 atomique sans antidatage ni réécriture. Aucun commit, stage ou push automatique.
+
+### Mise à jour du 15 décembre 2026
+
+Le checkpoint phase 3 a depuis été publié sur `main` dans le commit
+`2658931579a5e91ef22de32c8d45302b8f1000d6`. Le push vers `origin/main` et
+l'égalité du commit distant ont été vérifiés. Les informations ci-dessus décrivent
+uniquement l'état historique à la clôture du 19 novembre ; voir
+[GIT_CHECKPOINT.md](GIT_CHECKPOINT.md) pour le statut Git actuel.
+Après l'audit de reprise, R10 a été autorisé et implémenté hors ligne ; ses tests,
+son absence de validation Qdrant réelle et son statut d'intégration sont consignés
+dans [PROGRESS.md](PROGRESS.md) et [PROJECT_AUDIT.md](PROJECT_AUDIT.md). Ces changements
+postérieurs ne font pas partie du commit de clôture déjà publié.
 
 Risques : parcours O(N) du snapshot plusieurs fois, pas d'isolation distribuée,
 ancien stock de collections conservé, limites du contexte en caractères,

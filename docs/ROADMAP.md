@@ -1,9 +1,21 @@
-# Roadmap de reprise — 19 novembre 2026
+# Roadmap de reprise — état après R11d
 
 Cette roadmap complète [PROJECT_PLAN.md](PROJECT_PLAN.md), sans renuméroter ses
-phases. Les constats et preuves sont dans [PROJECT_AUDIT.md](PROJECT_AUDIT.md).
-Périmètre actuel : phases 0–3 ; phases 4 et suivantes à valider avant démarrage.
+phases. Les constats et preuves à jour sont dans [PROJECT_AUDIT.md](PROJECT_AUDIT.md).
+L'audit phase 0 est actualisé. R10, R11a et R11b sont implémentés hors ligne ;
+leurs intégrations Qdrant réelles restent UNVERIFIED. R09 est en attente de revue
+humaine. R11c/R11d sont réalisés hors ligne ; la phase 4 est clôturée techniquement.
+Les performances scientifiques restent UNVERIFIED. R06 reste à autoriser.
 Les priorités ci-dessous ordonnent les besoins, sans autoriser ces phases.
+
+État de référence au 15 décembre : 231 tests, Ruff et `pip check` passaient ; la
+configuration Compose est valide et les six analyses Olist concordent avec les
+CSV. Au début de l'audit, `main` était propre et synchronisé avec `origin/main`
+au commit `2658931`.
+Les mises à jour documentaires de l'audit, le code/tests R10, les livrables R09
+et l'implémentation R11a sont locaux et non commités.
+Le moteur Docker est actuellement inaccessible ; la disponibilité Qdrant et la CI
+GitHub distante restent non vérifiées. La preuve réelle R05.1 est datée du 19 novembre.
 
 Complexité relative : S = modification localisée ; M = service et intégration
 bornée ; L = plusieurs services, protocole ou campagne expérimentale. Ce ne sont
@@ -14,16 +26,16 @@ l'implémentation, sans arborescences vides.
 
 | Tâche / état | Fichiers concernés | Dépendances | Acceptation et validation | Complexité |
 |---|---|---|---|---|
-| R01 — Refuser un index altéré hors des résultats ; réalisé | `retrieval/dense.py`, `test_dense_retrieval.py` | Code 3C existant | Suppression, ajout et altération hors filtre refusés avant encodage ; suppression pendant requête refusée ; 90 tests passent | S |
-| R02 — Rétablir la vérification Qdrant réelle ; réalisé en R05 | `docker-compose.yml`, guide dense, rapport `R05_VALIDATION.md`, preuve locale ignorée | Docker Desktop redémarré, cache du modèle existant | Qdrant 1.15.5, health 200, 32 points/32 chunks, 384D Cosine, snapshot et sources concordants ; recherche réelle RET-01/RET-03/RET-02, aucun volume supprimé | S |
-| R03 — Préserver le checkpoint 3C et rendre l'audit reviewable ; préparé | Modules/scripts/tests/lock/docs 3C déjà présents ; fichiers du présent audit | Revue utilisateur et validation du contenu Git | Diff vérifié, secrets/données exclus ; liste de commit approuvée ; aucun commit/push implicite | S |
+| R01 — Refuser un index altéré hors des résultats ; réalisé | `retrieval/dense.py`, `test_dense_retrieval.py` | Code 3C existant | Suppression, ajout et altération hors filtre refusés avant encodage ; suppression pendant requête refusée ; 231 tests de la suite complète passent après R09 | S |
+| R02 — Vérifier Qdrant réel ; validé historiquement en R05.1, indisponible au contrôle courant | `docker-compose.yml`, guide dense, rapport `R05_VALIDATION.md` | Docker Desktop et cache modèle | Preuve datée : Qdrant 1.15.5, 32/32 points, 384D Cosine et recherche réelle ; le 15 décembre, moteur/endpoint local indisponibles, aucune nouvelle validation | S |
+| R03 — Publier le checkpoint phase 3 ; réalisé | Code, tests et documentation de phase 3 | Validation utilisateur de publication | Commit `2658931` poussé le 15 décembre ; `.env`, données brutes, bases et cache exclus ; worktree propre | S |
 
 ## P1 — Fonctions académiques manquantes
 
 | Tâche / phase | Fichiers concernés | Dépendances | Acceptation et tests | Complexité |
 |---|---|---|---|---|
 | R04a — Contrat 3D et citations hors ligne ; réalisé | `rag/models.py`, `rag/answers.py`, `tests/test_rag_answers.py`, guide `STRUCTURED_ANSWERS.md` | Composants retrieval existants | 47 nouveaux tests passent, 137 au total ; références autorisées, provenance/snapshot/extraits contrôlés, doublons normalisés, abstention/erreur ; aucun appel externe ni nouvelle dépendance | M |
-| R04b — Adaptateur LangChain/Groq ; réalisé hors ligne | `rag/groq.py`, `rag/prompts.py`, `rag/pipeline.py`, modèles/configuration, extra generation, tests et script smoke | R04a ; pour le réel : R02 et clé Groq locale | JSON Schema strict vérifié sur HTTP simulé, conversion `AnswerDraft`, assemblage obligatoire, erreurs/retries/contextes bornés ; validation réelle UNVERIFIED (clé absente) | M |
+| R04b — Adaptateur LangChain/Groq ; implémenté | `rag/groq.py`, `rag/prompts.py`, `rag/pipeline.py`, modèles/configuration, extra generation, tests et script smoke | R04a ; preuve réelle distincte dans R05.1 | JSON Schema strict, assemblage obligatoire et garde d'erreurs testés hors ligne ; un scénario réel validé en R05.1 ; qualité générale et prompt v3 réel non mesurés | M |
 | R05 — VALIDATED ; phase 3 clôturée | Script smoke, rapports R05 et PHASE3_CLOSURE, présentation FR/EN | Preuves réelles R05.1 et tests offline | Scénario réel de retour réussi ; 214 tests après clôture ; indication synthétique déterministe ; prompt v3 réel non retesté | M |
 | R06 — Service SQL contraint, phase 5 à valider | Futur `data/sql.py`, schéma allowlist et tests adversariaux | Validation de phase ; schéma Olist réel | SELECT parsé, refus multi-instructions/écriture/ATTACH/PRAGMA utilisateur/objets hors schéma ; mode ro + authorizer ; plafond de lignes et interruption temps ; agrégats vérifiés sans multiplication des jointures | L |
 | R07 — Serveur et vrai client MCP, phase 5 à valider | Futurs `mcp_server.py`, `mcp_client.py`, démo et tests protocole | R06, recherche testée, SDK officiel résolu | `initialize`, `list_tools`, appels réels de `run_sql`, `search_policies`, `explain_schema` ; erreurs validées ; stdio stdout sans logs ; processus arrêté proprement ; environnement enfant restreint | M |
@@ -37,11 +49,11 @@ inversion d'exécution sera proposée à validation, sans migration automatique.
 
 | Tâche / phase | Fichiers concernés | Dépendances | Acceptation et tests | Complexité |
 |---|---|---|---|---|
-| R09 — Préparer les annotations dès la baseline ; préparation possible en phase 3 | Futur jeu versionné d'évaluation, schéma et protocole dans docs | Corpus et références stables | Au moins 50 questions revues à terme, provenance humaine/automatique explicite, IDs/pages/sections vérifiables, cas français et refus ; validation des doublons et références ; séparation dev/test | M |
-| R10 — Prochain incrément de préparation phase 4 : contrats d'inférence/index | `embeddings/dense.py`, contrats retrieval et tests, extras/locks au jalon | Validation de démarrage de phase 4 ; code/spec denses existants | Versions Transformers/tokenizers enregistrées, extension de snapshot pour sparse/hybride conçue et testée, dense compatible ; reproduction propre reste un contrôle ultérieur explicite | M |
-| R11a / 4A — BM25 versionné | Futurs sparse/index/scripts/tests | Phase 4 autorisée ; R09/R10 préparés | Snapshots complets, filtres et alias distinct, encodeur lazy et refus des mismatches | M |
-| R11b / 4B — Hybride | Futur retriever hybride et contrat partagé | R11a et dense compatible | Fusion documentée sur mêmes sources/filtres, scores et rangs tracés ; assemblage canonique conservé | M |
-| R11c / 4C — Reranking | Futur CrossEncoder et tests | R11b, budget CPU/modèle autorisé | Candidats bornés, révision fixée, IDs/provenance inchangés ; pas de modèle dans tests offline | M |
+| R09 — Dataset candidat préparé, revue humaine en attente | `evaluation/data/`, `evaluation/review/R09_HUMAN_REVIEW.md`, guide et tests | Corpus DemoShop et registre actif ; autorisé | 50 questions, 63 qrels, 50 références proposées ; 32/32 passages couverts ; fiche lisible générée après validation structurelle ; statuts toujours `PENDING_HUMAN_REVIEW`. Aucun score ni baseline | M |
+| R10 — Contrat d'inférence dense v2 ; implémenté hors ligne | `embeddings/dense.py`, `retrieval/dense.py`, tests dense et contrats RAG | Autorisation R10 accordée ; versions vérifiées dans le venv et le lock existant | Transformers/tokenizers entrent dans le fingerprint ; changement renouvelle le snapshot ; migration d'alias et conservation de l'ancien testées avec Qdrant mémoire. Migration sur serveur réel UNVERIFIED | M |
+| R11a / 4A — BM25 versionné, implémenté hors ligne | `embeddings/sparse.py`, `retrieval/sparse.py`, scripts, tests et guide sparse | R11a autorisé hors ligne ; R09 en attente de revue ; Qdrant réel indisponible | FastEmbed 0.9.1, IDF, alias distinct, snapshots complets, vérification vecteurs/métadonnées, filtres et citations ; tests unitaires/mocks et Qdrant mémoire. Serveur réel UNVERIFIED ; aucun benchmark | M |
+| R11b / 4B — Hybrid Retrieval, implémenté hors ligne | `retrieval/hybrid.py`, `retrieval/snapshot.py`, réponse RAG, scripts et tests | R11a, dense R10 et filtres | Dense/BM25/Hybrid; RRF à c=60 et top-k paramétrables; fingerprint corpus distinct des snapshots de branche; erreurs de mismatch explicites; traces scores/rangs; assemblage RAG canonique; Qdrant mémoire validé. Serveur réel UNVERIFIED | M |
+| R11c / 4C — Reranking et rewriting, implémentés hors ligne | CrossEncoder, réécriture extractive et tests ; guide RERANKING_REWRITING.md | R11b, budget CPU/modèle autorisé | Candidats bornés, révision fixée, IDs/provenance inchangés ; pas de modèle dans tests offline | M |
 | R11d / 4D — Comparaison préliminaire | Futur runner et rapport | R09, R11a–c | Quatre modes comparés avec mêmes annotations/configurations et latences réellement mesurées ; pas un benchmark final supposé | M |
 | R12 — Benchmark retrieval scientifique, phase 6 à valider | Futurs `evaluation/`, jeu annoté, résultats locaux ignorés et graphiques | R09, R11 | Dense/BM25/hybride/hybride+reranker ; Recall@1/3/5/10, Precision@k, Hit@k, MRR, nDCG@k ; p50/p95 ; cas synthétiques de métriques connus, seed/date/versions/config/questions conservées ; chargement et requête distingués | L |
 | R13 — Benchmark génération et agent, phase 6 à valider | Futurs runners génération/SQL/outils et guide d'annotation | R05, R08, R09, budget expérimental cadré | Sans RAG/RAG/agent/outils/hybride ; correctness, fidélité, validité/précision citations, sélection outils, SQL, refus, latence, tokens/coût si disponible ; revue humaine du sous-ensemble et accord avec juge | L |
@@ -68,14 +80,30 @@ enregistrer succès et échecs, pas seulement les bonnes réponses.
 
 ## Prochain jalon concret
 
-R05.1 a validé le scénario de retour avec Qdrant, embeddings et Groq réels. Le
-retest après correction de la transcription des extraits est answered et cite
-RET-01 exactement. Les deux appels autorisés ont été consommés, sans retry.
-La mission de clôture a satisfait les critères existants et ajouté une présentation
-FR/EN avec avis synthétique calculé depuis les métadonnées. Phase 3 clôturée,
-214 tests réussis. L'utilisateur maintient phase 4 retrieval / phase 5 agent.
-Prochain sous-jalon recommandé après autorisation de phase 4 : **R10**, contrats
-d'inférence et de snapshot partagé, puis préparation R09 et R11a/4A BM25.
+R05.1 a validé le scénario de retour avec Qdrant, embeddings et Groq réels le
+19 novembre 2026 ; cela ne signifie pas que les services sont disponibles à chaque
+contrôle ultérieur. Le checkpoint phase 3 est publié. Les modifications de l'audit,
+R10, R09, R11a et R11b restent locales et non commitées ; Docker/Qdrant local est
+indisponible. R10 est accepté hors ligne ; son intégration réelle reste UNVERIFIED.
+R09 fournit 50 questions candidates, 63 qrels et 50 réponses proposées, toujours
+en attente de revue humaine ; les textes encodés sont signalés dans un relevé avant/après.
+R11a fournit le code sparse et R11b la fusion hybride hors ligne, mais aucune
+indexation ni recherche sur le serveur réel n'a été exécutée.
 Les sous-jalons sont détaillés dans [PHASE4_PLAN.md](PHASE4_PLAN.md) ; les objectifs
 SQL/MCP/LangGraph dans [AGENT_DESIGN.md](AGENT_DESIGN.md). Aucun démarrage implicite.
-Qualité linguistique réelle du prompt v3 et faithfulness restent non mesurées.
+Prochaine étape retrieval : R11c — CrossEncoder Reranking, après validation séparée.
+
+## État après R11c — 16 décembre 2026
+
+R11c est implémenté et testé hors ligne : reranking CrossEncoder et réécriture
+extractive optionnelle, sans réindexation ni second pipeline RAG. 326 tests passent.
+Modèles réels/Groq rewriting/Qdrant serveur UNVERIFIED ; R09 reste en revue humaine.
+R11d est la prochaine proposition. Voir [rapport R11c](RERANKING_REWRITING.md).
+
+## État après R11d — 16 décembre 2026
+
+Phase 4 clôturée techniquement hors ligne, 339 tests réussis ; aucun benchmark
+réel ni graphique de performances fictif. Runner à cinq configurations et exports
+finalisés. Validation scientifique en attente de revue R09, modèles et serveur.
+Prochaine proposition : R06 — SQL sécurisé/Text-to-SQL, non commencé.
+Voir [matrice de clôture](RETRIEVAL_BENCHMARK.md).

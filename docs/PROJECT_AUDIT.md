@@ -1,8 +1,161 @@
-# Audit du workspace — 19 novembre 2026
+État ciblé après R11d (16 décembre 2026) : phase 4 clôturée techniquement hors
+ligne, 339 tests réussis ; performances scientifiques UNVERIFIED. Aucun nouvel
+audit complet. Voir [matrice et blocages](RETRIEVAL_BENCHMARK.md). Les mises à jour
+antérieures ci-dessous restent historiques.
 
-Mise à jour de clôture : ce rapport reste historique. La matrice académique
-actuelle, les preuves réelles et les limites sont dans
-[PHASE3_CLOSURE.md](PHASE3_CLOSURE.md) et [R05_VALIDATION.md](R05_VALIDATION.md).
+Mise à jour ciblée du 16 décembre 2026 : R10, R11a et R11b sont implémentés
+hors ligne ; 301 tests passent. R09 reste en revue humaine. Serveur réel
+UNVERIFIED. Les constats du 15 décembre ci-dessous sont historiques ; voir
+[R11B_REPORT.md](R11B_REPORT.md) pour le bilan actuel.
+
+# Audit de reprise — état vérifié le 15 décembre 2026
+
+## Résultats courants — phase 0
+
+Cette mise à jour exécute la demande de reprise de phase 0 uniquement. Les
+observations détaillées du 19 novembre ci-dessous sont conservées comme historique,
+pas comme état courant. À la fin de l'audit, la phase 4 n'avait pas commencé ;
+après autorisation explicite, le seul sous-jalon R10 a été implémenté hors ligne.
+BM25, hybride et les phases suivantes n'ont pas commencé.
+Le dépôt de référence et les ressources pédagogiques externes cités dans le cahier
+des charges n'ont pas été consultés pendant cet audit ; leur contenu et leur
+accessibilité restent **UNVERIFIED**.
+
+### Dépôt et environnement
+
+- Au début de l'audit, `main` était propre et suivait `origin/main`. Le HEAD local
+  et le distant ont été vérifiés identiques :
+  `2658931579a5e91ef22de32c8d45302b8f1000d6`. Les mises à jour documentaires
+  et le code/tests R10 sont postérieurs à ce contrôle et restent locaux.
+- Six commits sont présents depuis l'initialisation ; le checkpoint phase 3 est
+  publié dans le commit `2658931`.
+- Python 3.12.10, SQLite 3.49.1 et Pydantic 2.14.3. `pip check` ne signale
+  aucune dépendance cassée.
+- La configuration locale est valide. Le statut de présence de la clé Groq a été
+  contrôlé comme booléen uniquement ; sa valeur n'a jamais été affichée. Aucun
+  appel Groq, téléchargement ou chargement de modèle n'a été exécuté pendant cet audit.
+- Le cache configuré contient des poids du modèle dense, mais cela ne valide pas
+  l'inférence actuelle ni la disponibilité de Qdrant.
+- `docker compose config --quiet` réussit. Le moteur Docker Desktop est arrêté ou
+  inaccessible (pipe `dockerDesktopLinuxEngine` absent) et `/healthz` local sur
+  `127.0.0.1:6333` ne répond pas. L'intégration Qdrant courante est donc
+  **UNVERIFIED** ; la preuve réelle datée du 19 novembre reste historique.
+- Les extras `generation`, `retrieval` et `vector-tests` sont déclarés dans
+  `pyproject.toml`. Dans le venv courant, LangChain/Groq, Qdrant et Sentence
+  Transformers sont présents ; FastEmbed, MCP, sqlglot, Streamlit et LangGraph
+  ne sont pas installés. Leur simple déclaration dans l'extra `ai` ne prouve pas
+  leur compatibilité intégrée.
+
+### État des données et preuves
+
+- Les neuf CSV Olist sont présents. La base SQLite contient neuf tables,
+  `integrity_check=ok`, zéro violation de clé étrangère.
+- Les six analyses SQL fixes correspondent toutes aux calculs indépendants sur
+  les CSV. Cette comparaison a été exécutée en lecture seule et n'a écrit aucun
+  rapport ou résultat.
+- Le registre documentaire reste distinct de la base Olist : huit documents
+  actifs, 32 sections et 32 chunks actifs. Les versions des chunks actifs
+  correspondent au manifeste courant.
+- Les politiques DemoShop sont synthétiques ; elles ne décrivent pas les
+  conditions historiques Olist.
+
+### Inventaire fonctionnel
+
+Le workspace contient un package Python installé sous `src/ecommerce_assistant/`,
+des scripts CLI, des tests hors ligne et une CI GitHub Actions Windows/Linux
+déclarée pour Python 3.12. Les modules couvrent la configuration, les neuf tables
+Olist et six analyses fixes, l'ingestion MD/TXT/PDF, le registre versionné,
+l'indexation/recherche dense Qdrant, les réponses documentaires structurées,
+les citations canoniques et l'adaptateur LangChain/Groq.
+
+| Exigence académique | Statut | Preuve actuelle et limite |
+|---|---|---|
+| Ingestion documentaire et métadonnées | VALIDATED | Corpus local de 8 documents, registre distinct, versions et 32 chunks actifs ; tests hors ligne |
+| RAG avec recherche dense | PARTIAL | Service et tests présents ; scénario réel R05.1 documenté, mais Qdrant est indisponible lors du contrôle courant |
+| Citations vérifiables et abstention | PARTIAL | Validation canonique et un scénario R05.1 réel ; abstention couverte hors ligne, fidélité générale non mesurée |
+| LangChain | PARTIAL | Splitter et adaptateur testés ; un scénario réel R05.1, mais prompt v3 et intégration générale non revalidés |
+| LangGraph | MISSING | Aucun graphe d'agent dans le code |
+| Analytique SQL | PARTIAL | Six requêtes fixes vérifiées contre les CSV ; aucun SQL dynamique/Text-to-SQL |
+| BM25, hybride, reranking, query rewriting | MISSING | Aucun service de production ni comparaison |
+| Serveur/client MCP et tool calling | MISSING | Aucun protocole MCP intégré |
+| Benchmarks retrieval, génération et agent | MISSING | Pas de jeu annoté versionné ni de campagne métrique |
+| Interface Web/mobile | MISSING | Pas de Streamlit ni de frontend |
+| Dépôt Git documenté et historique | PARTIAL | Historique réel de six commits et branche distante synchronisée ; statut CI distant non vérifié |
+| Rapport et démonstration finale | PARTIAL | Documentation technique existante ; pas de rapport académique complet ni de démo de bout en bout |
+
+### Vérifications exécutées le 15 décembre
+
+| Contrôle | Résultat observé |
+|---|---|
+| `git status --short --branch`, `git log -10 --oneline`, `git ls-remote origin refs/heads/main` | Au début de l'audit, arbre propre ; HEAD local = `origin/main` = `2658931` |
+| `.venv\Scripts\python.exe --version` | Python 3.12.10 |
+| `.venv\Scripts\python.exe -m pip check` | No broken requirements found |
+| `.venv\Scripts\python.exe -m ruff check .` | All checks passed |
+| `.venv\Scripts\python.exe -m pytest -q` | 214 passed in 18.60s |
+| `scripts/check_environment.py` | `status=ok`, configuration locale seulement |
+| `docker compose config --quiet` | Réussi |
+| `docker version` / requête locale Qdrant | Moteur inaccessible ; Qdrant ne répond pas |
+| SQLite Olist, lecture seule | Intégrité OK, 9 tables, 0 violation FK |
+| Analyses de référence | 6/6 résultats SQL égaux aux calculs CSV |
+| Registre documentaire | 8 documents actifs, 32 sections, 32 chunks ; versions alignées |
+| Ignorés Git | `.env`, CSV bruts, bases SQLite et cache modèle exclus |
+
+`check_environment.py` vérifie la configuration locale, pas les services externes.
+Les 214 tests sont la suite actuelle du dépôt, hors ligne ; ils ne prouvent ni un
+appel Groq ni un test MCP, Qdrant ou LangGraph réel. Le contrôle GitHub Actions
+distant n'a pas été effectué. Aucun modèle n'a été téléchargé et aucun volume,
+registre, base ou fichier `.env` n'a été modifié.
+
+### R10 — état après autorisation (15 décembre 2026)
+
+R10 ajoute `transformers_version` et `tokenizers_version` à `EmbeddingSpec`. Ces
+valeurs rejoignent déjà l'empreinte `snapshot_fingerprint` par sérialisation du
+contrat ; le propriétaire d'index est passé de `dense-v1` à `dense-v2`. Un changement
+de version produit donc un nouveau snapshot au lieu de réutiliser l'ancien.
+La synchronisation garde les anciennes collections et bascule l'alias vers le
+nouveau snapshot ; aucune suppression n'est ajoutée. Pas de nouvelle dépendance :
+`sentence-transformers` déclare Transformers et Tokenizers, et le lock 3C contient
+les versions effectivement observées (`5.23.0` et `0.23.3`).
+
+Tests ajoutés : propagation des versions dans le contrat, invalidation après
+changement de chacune des versions Transformers et Tokenizers, conservation de
+l'ancien snapshot et migration d'un alias `dense-v1`. La suite complète après R10
+passe : **217 passed in 25.58s** ; Ruff et
+`pip check` passent aussi. Ces tests emploient Qdrant en mémoire et des embeddings
+factices. Le moteur Docker reste indisponible : la migration n'a pas été vérifiée
+contre le serveur Qdrant réel. Aucun modèle n'a été chargé et aucun index réel n'a
+été modifié. Statut R10 : **IMPLEMENTED**, validation réelle Qdrant **UNVERIFIED**.
+
+Le contrat de snapshot reste dense à ce stade. Le type et les métadonnées sparse
+ne sont pas inventés tant que l'API FastEmbed et sa version ne sont pas vérifiées ;
+aucune fonctionnalité BM25/hybride n'est livrée par R10.
+
+### Blocages et prochaine étape
+
+Le blocage immédiat à la validation réelle du retrieval est le moteur Docker
+inaccessible. Les composants académiques manquants sont BM25/hybride/reranking,
+Text-to-SQL sécurisé, MCP, LangGraph, évaluation annotée, interface et démo finale.
+FastEmbed et les dépendances MCP/SQL/UI ne sont pas installées ; aucune installation
+n'a été tentée dans cet audit.
+
+R09 a depuis été préparé conformément à l'autorisation du 15 décembre : 50 questions
+candidates, 63 qrels et 50 réponses proposées, toutes en attente de revue humaine.
+Le validateur confirme les références aux 32 passages actifs. Aucun score ni
+baseline n'a été produit, car Docker/Qdrant reste inaccessible et les annotations
+ne sont pas encore validées. Voir [PHASE4_PLAN.md](PHASE4_PLAN.md) et
+[evaluation/README.md](../evaluation/README.md). R11a/4A reste hors du périmètre
+autorisé.
+
+---
+
+## Rapport détaillé historique — 19 novembre 2026
+
+Les éléments ci-dessous décrivent l'audit précédent, avant les changements publiés
+dans `2658931`. Ils ne remplacent pas les résultats courants ci-dessus.
+
+À la clôture du 19 novembre, la matrice académique, les preuves réelles et les
+limites de phase 3 étaient consignées dans [PHASE3_CLOSURE.md](PHASE3_CLOSURE.md)
+et [R05_VALIDATION.md](R05_VALIDATION.md).
 
 Ce rapport conserve l'état et les résultats de l'audit avant le jalon 3D.
 Depuis, la couche de représentation/validation hors ligne est implémentée ;
@@ -11,7 +164,7 @@ L'adaptateur R04b est ensuite implémenté et testé hors ligne : voir
 [GROQ_GENERATION.md](GROQ_GENERATION.md). Ces jalons ne revalident pas les services
 externes ; ce rapport conserve ses constats et mesures historiques.
 
-## Synthèse et méthode
+### Synthèse et méthode
 
 Audit local du 19 novembre 2026, fuseau Europe/Paris, sur `main`, HEAD
 `81e2564`. Ce rapport décrit le workspace, qui comprend du code 3C non commité,
@@ -34,7 +187,7 @@ Les preuves historiques du 14 novembre dans `PROGRESS.md` restent historiques.
 En particulier, aucun serveur Qdrant ni modèle réel n'a été utilisé avec succès
 pendant cette session. Aucun appel LLM, installation ou téléchargement de modèle.
 
-## 1. Inventaire et architecture actuelle
+### 1. Inventaire et architecture actuelle
 
 ```text
 src/ecommerce_assistant/
@@ -91,7 +244,7 @@ Les montants analytiques sont en centavos BRL entiers. Les analyses fixes couvre
 années, statuts, totaux des articles, paiements, catégories et livraison ; elles
 ne fournissent pas encore une interface SQL en langage naturel.
 
-## 2. Git et protection du travail existant
+### 2. Git et protection du travail existant
 
 Commandes exécutées : `git status -sb`, `git status --short`,
 `git log --oneline -15`, `git branch -avv`, `git remote -v`, `git diff --stat`,
@@ -116,7 +269,7 @@ Le README décrit correctement les fonctions encore absentes. Son affirmation de
 recherche dense fonctionnelle correspond aux preuves historiques ; la disponibilité
 du service aujourd'hui doit être lue avec les limites de cet audit.
 
-## 3. Environnement constaté
+### 3. Environnement constaté
 
 | Élément | Observation du 19 novembre |
 |---|---|
@@ -148,7 +301,7 @@ timeout), Qdrant (URL, alias, timeout, image et port Compose), modèle dense
 prévus, chemins SQLite/manifeste/registre, chunking, k, limites SQL et logs.
 Les paramètres sparse, reranker et SQL libre ne prouvent pas une implémentation.
 
-## 4. Matrice de conformité académique
+### 4. Matrice de conformité académique
 
 FUNCTIONAL signifie testé dans le périmètre indiqué. PARTIAL distingue une
 fonction limitée ou une intégration incomplète. BROKEN exige un échec reproduit.
@@ -180,7 +333,7 @@ MISSING désigne du code absent. UNVERIFIED désigne une exécution non confirm�
 | 22 | Docker / reproduction | PARTIAL | Compose valide ; échec moteur reproduit | Moteur local BROKEN/inaccessible aujourd'hui ; installation propre et app complète UNVERIFIED |
 | 23 | GitHub / documentation | PARTIAL | Cinq commits locaux, docs, distant configuré, workflow inspecté | Référence origin locale seulement ; CI distante et publication 3C UNVERIFIED |
 
-## 5. Vérifications exécutées et résultats
+### 5. Vérifications exécutées et résultats
 
 | Commande ou contrôle | Résultat réellement observé |
 |---|---|
@@ -216,7 +369,7 @@ applicatif, de test MCP ou de build frontend. Les composants correspondants
 sont absents ou leur prérequis indisponible. Les tests pytest utilisent leurs
 propres fichiers temporaires et un Qdrant en mémoire.
 
-## 6. Anomalies et écarts classés
+### 6. Anomalies et écarts classés
 
 Aucun problème CRITICAL démontré dans le périmètre exécuté. Les lacunes futures
 de sécurité ne sont pas présentées comme des vulnérabilités déjà exposées.
@@ -240,7 +393,7 @@ avec payload intact n'est pas détectée. Une écriture concurrente après le de
 contrôle reste possible : les snapshots doivent rester réservés à l'indexeur local
 unique. Aucun test ne démontre une isolation transactionnelle distribuée.
 
-## 7. Architecture cible et ordre recommandé
+### 7. Architecture cible et ordre recommandé
 
 Conserver le package, SQLite, Qdrant et Streamlit prévus. Aucun intérêt démontré
 à migrer vers React/Next.js ou à ajouter FastAPI pour le MVP local.
@@ -263,7 +416,7 @@ Le benchmark comparera ces méthodes avec mêmes questions et annotations ;
 génération sans RAG, RAG et agent seront évalués séparément. Le MVP SQL/RAG/mixte
 doit précéder les enrichissements d'interface. Voir [ROADMAP.md](ROADMAP.md).
 
-## 8. Références externes consultées
+### 8. Références externes consultées
 
 Lecture via le connecteur GitHub, sans exécuter ni recopier leur code :
 
@@ -282,7 +435,7 @@ autorisation de réutilisation n'est supposée. Leurs tests, scores et intégrat
 restent UNVERIFIED par cet audit. Aucun score de référence n'est repris comme
 résultat de notre projet.
 
-## 9. Reproduire les vérifications
+### 9. Reproduire les vérifications
 
 Depuis la racine PowerShell, avec le venv existant :
 
@@ -323,7 +476,7 @@ Les scripts d'import/validation protègent les rapports existants : ne pas les
 relancer avec l'intention d'écraser les sorties. Pour une reconstruction future,
 utiliser un nouveau dossier de run.
 
-## 10. Fichiers du présent jalon
+### 10. Fichiers du présent jalon
 
 Correction : `src/ecommerce_assistant/retrieval/dense.py` et
 `tests/test_dense_retrieval.py` (fichiers déjà présents mais non suivis au départ).

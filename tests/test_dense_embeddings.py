@@ -36,6 +36,8 @@ def test_model_is_lazy_local_and_reused(encoder_factory):
     embedder.encode(["refund policy"])
     assert factory.call_count == 1
     assert model.encode.call_count == 2
+    assert embedder.spec.transformers_version == "test-version"
+    assert embedder.spec.tokenizers_version == "test-version"
     assert factory.call_args.kwargs["local_files_only"] is True
     assert factory.call_args.kwargs["trust_remote_code"] is False
     assert factory.call_args.kwargs["revision"] == embedder.spec.revision

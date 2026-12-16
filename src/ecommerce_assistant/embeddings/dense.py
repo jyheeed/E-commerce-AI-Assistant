@@ -21,6 +21,8 @@ class EmbeddingSpec(BaseModel):
     max_sequence_length: int = Field(gt=0)
     encoder_version: str
     torch_version: str
+    transformers_version: str
+    tokenizers_version: str
     device: str
     normalize: bool = True
 
@@ -59,6 +61,7 @@ class SentenceTransformerEmbedder:
             dimension=settings.dense_dimension,
             max_sequence_length=settings.dense_max_sequence_length,
             encoder_version=version("sentence-transformers"), torch_version=version("torch"),
+            transformers_version=version("transformers"), tokenizers_version=version("tokenizers"),
             device=settings.embedding_device,
         )
         self.cache = settings.model_cache

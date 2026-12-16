@@ -53,7 +53,8 @@ class ToyEmbedder:
 
     spec = EmbeddingSpec(model_id="test", revision="test", dimension=3,
                          max_sequence_length=1000, encoder_version="test",
-                         torch_version="test", device="cpu")
+                         torch_version="test", transformers_version="test",
+                         tokenizers_version="test", device="cpu")
 
     def encode(self, texts: list[str]) -> list[list[float]]:
         return [[1.0, 0.0, 0.0] for _ in texts]

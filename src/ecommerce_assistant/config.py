@@ -38,8 +38,15 @@ class Settings(BaseSettings):
     model_cache: Path = Path(".cache/models")
     sparse_model: str = Field(default="Qdrant/bm25", min_length=1)
     reranker_model: str = Field(
-        default="cross-encoder/mmarco-mMiniLMv2-L12-H384-v1", min_length=1
+        default="cross-encoder/ms-marco-MiniLM-L6-v2", min_length=1
     )
+    reranker_revision: str = Field(
+        default="233902d25c440f23af6f7d6e94d2946bac0bee0a", pattern=r"^[0-9a-f]{40}$"
+    )
+    reranker_max_tokens: int = Field(default=512, ge=16, le=512)
+    reranker_candidates: int = Field(default=20, ge=1, le=100)
+    reranker_batch_size: int = Field(default=8, ge=1, le=64)
+    rewrite_timeout_seconds: float = Field(default=15, gt=0, le=60)
     sqlite_path: Path = Path("data/processed/olist/olist.sqlite3")
     policies_manifest: Path = Path("data/policies/manifest.json")
     policies_registry: Path = Path("data/processed/policies/registry.sqlite3")

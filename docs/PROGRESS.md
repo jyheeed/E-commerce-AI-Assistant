@@ -1,9 +1,10 @@
 # Avancement
 
-Checkpoint Git demandé par l'utilisateur : l'avancement a été réparti en cinq
-commits thématiques créés lors de cette session de publication. Les mentions
-« aucun commit » dans les comptes rendus ci-dessous décrivent l'état historique
-avant ce checkpoint, pas l'état Git actuel. Les commits ne sont pas antidatés.
+Le checkpoint phase 3 a été publié le 15 décembre 2026 dans le commit `2658931`,
+après les cinq commits historiques du socle, des données, des sources, de
+l'ingestion et de la documentation. Les mentions « aucun commit » ci-dessous
+décrivent les états historiques de leurs jalons, pas l'état Git ultérieur.
+Les commits ne sont pas antidatés.
 
 Date de l'audit : 13 novembre 2026 (Europe/Paris).
 
@@ -788,3 +789,263 @@ Prochain sous-jalon recommandé : **R10**, après validation explicite de démar
 de phase 4. Limites conservées : un seul scénario de génération réelle validé,
 qualité FR/EN/faithfulness non mesurée globalement, indexeur unique, parcours
 complets du snapshot, pile IA complète et reproduction distante non vérifiées.
+
+## Phase 0 — Audit de reprise actualisé (15 décembre 2026)
+
+L'utilisateur a fourni un cahier des charges de reprise demandant de commencer par
+un audit de phase 0, puis d'attendre avant la phase 4. Seul cet audit a été réalisé ;
+aucune fonctionnalité de phase 4 ou ultérieure n'a été implémentée.
+
+| Vérification | Résultat observé |
+|---|---|
+| Git local et distant | Au début de l'audit, `main` propre et HEAD identique à `origin/main`, `2658931` ; le push du checkpoint est confirmé |
+| Python / dépendances | Python 3.12.10 ; `pip check` ne signale aucune dépendance cassée |
+| Ruff / pytest | Ruff passe ; suite complète : **214 passed in 18.60s** |
+| Environnement local | `check_environment.py` renvoie `status=ok`, sans tester de service externe |
+| Docker Compose / service | Compose valide ; moteur Docker inaccessible, Qdrant local ne répond pas |
+| Données Olist | Neuf CSV et neuf tables ; SQLite `integrity_check=ok`, zéro violation FK |
+| Analyses Olist | Les six analyses SQL correspondent aux calculs indépendants sur les CSV |
+| Corpus documentaire | Huit documents, 32 sections et 32 chunks actifs ; versions alignées au manifeste |
+| Modèles / secrets | Poids denses présents dans le cache configuré ; statut de clé Groq vérifié sans afficher sa valeur ; aucun appel API |
+| Dépendances futures | FastEmbed, MCP, sqlglot, Streamlit et LangGraph absents du venv courant |
+
+La matrice académique mise à jour, les limites et le plan de R10 sont dans
+[PROJECT_AUDIT.md](PROJECT_AUDIT.md). La roadmap a été actualisée ; elle conserve
+phase 4 retrieval et phase 5 agent. Aucun service n'a été démarré, aucune dépendance
+installée et aucune base, registre, source brute, cache ou `.env` n'a été modifié.
+Les modifications résultantes sont documentaires et restent à valider avant tout
+commit. R10 a ensuite été autorisé séparément et est décrit ci-dessous.
+
+## Phase 4 — R10, contrat d'inférence dense v2 (15 décembre 2026)
+
+**Statut : IMPLEMENTED hors ligne ; migration réelle Qdrant UNVERIFIED.**
+L'utilisateur a autorisé uniquement R10. Aucun jalon R09, BM25, hybride ou
+reranking n'a commencé.
+
+Modifié :
+- `EmbeddingSpec` enregistre désormais les versions de Sentence Transformers,
+  Torch, Transformers et Tokenizers. L'empreinte complète les inclut.
+- `OWNER` passe à `ecommerce-assistant/dense-v2` ; les snapshots calculés sous
+  l'ancien contrat sont invalidés sans effacer leurs collections.
+- Le passage d'un alias dense historique au nouveau snapshot est accepté ; le
+  changement de version d'une bibliothèque crée et publie un nouveau snapshot.
+- Aucun package n'a été ajouté : Transformers et Tokenizers sont déclarés comme
+  dépendances de `sentence-transformers`, et leurs versions sont déjà présentes
+  dans `requirements-phase3c.lock.txt`.
+
+Tests ajoutés : propagation des versions, changement de fingerprint lors de la
+modification de chaque runtime, renouvellement du snapshot, conservation de
+l'ancienne collection et migration d'un alias dense v1.
+Les tests utilisent Qdrant en mémoire et des embeddings factices ; ils ne prouvent
+pas une migration contre le serveur local, actuellement indisponible.
+
+| Vérification après R10 | Résultat observé |
+|---|---|
+| Tests ciblés embeddings/retrieval/RAG/Groq | 151 passed in 28.48s ; vérification finale des trois cas R10 : 3 passed |
+| Suite complète | **217 passed in 25.58s** |
+| `ruff check .` | All checks passed |
+| `pip check` | No broken requirements found |
+| Appel Groq, chargement/téléchargement de modèle, Qdrant réel | Aucun |
+| Anciennes collections réelles | Non touchées |
+
+Fichiers de production et tests : `src/ecommerce_assistant/embeddings/dense.py`,
+`src/ecommerce_assistant/retrieval/dense.py`, `tests/test_dense_embeddings.py`,
+`tests/test_dense_retrieval.py`, `tests/test_rag_answers.py`,
+`tests/test_groq_generation.py` et `tests/test_rag_presentation.py`.
+Documentation R10 mise à jour : architecture dense, décisions, plan phase 4,
+roadmap, audit, README et état Git. L'utilisateur a ensuite accepté les résultats
+hors ligne de R10 et autorisé R09 ; l'intégration Qdrant réelle reste UNVERIFIED.
+
+## R09 — dataset de retrieval candidat (15 décembre 2026)
+
+Docker Desktop ne répond pas et `127.0.0.1:6333` refuse la connexion ; aucune
+migration réelle ni baseline dense n'a été tentée. L'analyse locale en lecture
+seule a confirmé huit documents DemoShop, tous en version 1.0.0, 32 sections et
+32 passages actifs (quatre par document). Les documents sources et le registre
+n'ont pas été modifiés.
+
+Livrables :
+
+- 50 questions candidates, 25 FR et 25 EN ; splits développement/test de 30/20.
+- Couverture par catégorie : retours 7, remboursements 7, livraison 7,
+  expédition 7, paiements 6, annulation 6, support 5, garantie 5.
+- 63 qrels non nuls : grade 1 = 6, grade 2 = 11, grade 3 = 46. Les 32 passages
+  actifs figurent dans au moins un qrel ; les paires omises valent 0.
+- Six questions sans réponse, avec listes de passages et sources vides.
+- 50 réponses proposées dans la langue de la question. Toutes les questions,
+  qrels et réponses attendent la revue humaine ; aucune n'est une ground truth
+  validée.
+- Contrat et validateur de dataset : IDs actifs, versions/hashes source, qrels,
+  réponses de référence, doublons normalisés, groupes d'intention dev/test et
+  statuts. Contrat de calcul pour Hit@K, Precision@K, Recall@K, F1@K, MRR, MAP
+  et nDCG@K. Aucun score n'a été calculé.
+
+Fichiers de données : `evaluation/data/questions.json`,
+`evaluation/data/qrels.json`, `evaluation/data/reference_answers.json`.
+Conventions et procédure de revue : `evaluation/README.md`.
+Validation locale, contre le manifeste et registre existants :
+`python -m ecommerce_assistant.evaluation.dataset`.
+Prochain jalon proposé : revue humaine du jeu, puis R11a — BM25 seulement après
+validation distincte et disponibilité de Qdrant.
+
+Vérifications R09 : `tests/test_evaluation_dataset.py` **14 passed** ; suite
+complète **231 passed in 17.19s**. `ruff check .`, `pip check`, le validateur de
+dataset et `git diff --check` passent. Aucun modèle, appel Groq, index Qdrant réel
+ou score de retrieval n'a été exécuté.
+
+## R11a — BM25 sparse et fiche R09
+
+L'utilisateur a autorisé R11a hors ligne uniquement. Docker/Qdrant réel reste
+indisponible : `docker info`/`docker compose ps` ne peuvent pas joindre le moteur,
+et `127.0.0.1:6333/healthz` refuse la connexion. Aucun index serveur n'a été
+créé, migré, modifié ou supprimé. L'intégration R10 réelle reste également
+**UNVERIFIED**.
+
+La fiche [`evaluation/review/R09_HUMAN_REVIEW.md`](../evaluation/review/R09_HUMAN_REVIEW.md)
+a été générée depuis les JSON et le registre après validation structurelle. Elle
+présente 50 questions, 63 qrels et 50 réponses proposées, avec les textes exacts
+des passages, métadonnées/citations canoniques et champs pour deux réviseurs.
+Validation : 50 questions, 63 qrels, 32 passages actifs, 6 questions sans réponse,
+50/63/50 annotations en attente. Les fichiers JSON et leurs statuts n'ont pas été
+modifiés. **23 questions ou réponses françaises contiennent des `?` littéraux au
+milieu de mots** ; la fiche donne les identifiants concernés. Aucune correction
+automatique ni reconstruction d'accents n'a été faite.
+
+R11a utilise FastEmbed `0.9.1` (`Qdrant/bm25`), `qdrant-client 1.15.1` et un
+vecteur sparse `bm25` avec `Modifier.IDF`. FastEmbed déclare ce modèle compatible
+avec l'IDF Qdrant. Le cache est local-only par défaut ; le fingerprint contient
+les versions FastEmbed/mmh3/stemmer, les paramètres d'analyse et le hash des
+fichiers modèle résolus. Les snapshots/alias sparse sont séparés du dense, les
+UUID et métadonnées viennent du registre actif, l'intégrité de tous les vecteurs
+est vérifiée et les anciennes collections sont conservées. Les filtres réutilisent
+le contrat dense et les citations restent canoniques. Les scores sont des scores
+BM25 bruts, non des probabilités ou des cosinus.
+
+Vérifications : API du client et modèle sparse confirmés dans l'environnement
+Python 3.12.10 ; Qdrant `:memory:` accepte IDF, indexation, scroll avec vecteurs,
+requêtes et filtres. Un chargement FastEmbed avec un cache temporaire vide a échoué
+explicitement en `local_files_only`, sans télécharger de modèle ; aucune inférence
+réelle BM25 n'a été exécutée. Une validation éphémère avec encodeurs factices et les
+32 passages du registre confirme que Dense et Sparse contiennent les mêmes UUID,
+utilisent des alias distincts et préservent la citation canonique ; la recherche
+filtrée retourne des scores finis. Le serveur Docker 1.15.5 réel reste non vérifié.
+L'extra ciblé `.[sparse]` a installé FastEmbed 0.9.1, ONNX Runtime 1.32.0,
+mmh3 5.3.2, py-rust-stemmers 0.1.8, Loguru 0.7.3, Pillow 13.0.0 et les dépendances
+associées ; `huggingface-hub` a été résolu à 1.33.0 (<2 requis par FastEmbed).
+`pip check` passe, et les imports Sentence Transformers/Transformers fonctionnent.
+
+Fichiers R11a : extra `sparse` dans `pyproject.toml`, encodeur et index sparse,
+filtre documentaire commun, scripts d'indexation/recherche, tests d'encodeur et
+Qdrant mémoire, guide `docs/SPARSE_RETRIEVAL.md`. Fiche R09 : générateur et tests
+de validation/rendu ; README, roadmap et plan de phase 4 mis à jour.
+
+Résultats finaux : **261 tests réussis en 61.13 s** ; 44 tests ciblés R11a/R09
+passent ; `ruff check .`, `pip check`, `git diff --check` et
+`python -m ecommerce_assistant.evaluation.dataset` passent. Aucun baseline,
+benchmark ou score de retrieval n'a été calculé : R09 reste
+`PENDING_HUMAN_REVIEW` et Qdrant réel est inaccessible. R11b, hybride, reranking,
+Text-to-SQL, MCP et LangGraph n'ont pas été commencés. Aucun commit ni push n'a
+été effectué.
+
+## R11b — consolidation et vérifications finales (16 décembre 2026)
+
+L'utilisateur autorise R11b et les corrections ciblées R09. Le workspace contenait
+déjà les composants hybrides et les propositions d'encodage ; ils sont préservés.
+Le service réutilise les index Dense/Sparse, valide le même corpus logique, fusionne
+par UUID avec RRF configurable et transmet les preuves au pipeline RAG existant.
+
+Corrections ciblées : vérification des contrats modèles dans les réponses Dense/
+Sparse, du rang de chaque passage Sparse et de son snapshot de branche. Dix tests
+supplémentaires refusent les traces incohérentes et vérifient l'indépendance des
+modes simples. Pas de nouveau pipeline, de collections réelles ni de reranking.
+
+La fiche R09 a été régénérée après validation structurelle. Les JSON sont UTF-8
+sans BOM, les corrections déjà présentes restent des propositions documentées.
+Le transport PowerShell vers Python utilise ici us-ascii : une sonde é/’/à est
+reçue comme ???. Mécanisme de perte reproduit, origine historique exacte non
+prouvée. Aucune version originale Git de evaluation ; les accents perdus ne
+sont pas présentés comme récupérés automatiquement. Les 50/63/50 annotations
+restent PENDING_HUMAN_REVIEW.
+
+| Vérification | Résultat mesuré |
+|---|---|
+| Suite initiale de cette reprise | 291 passed in 20.00s |
+| Tests hybride/runner après corrections | 34 passed in 3.80s |
+| Suite finale | **301 passed in 18.82s** |
+| Ruff / pip check / git diff --check | Réussis |
+| Validateur R09 | 50 questions, 63 qrels, 32 passages ; statuts inchangés |
+| Contrôle supplémentaire du registre réel | 32 passages et payloads exacts, citations, snapshots distincts, 8 filtres de 4 passages ; SHA-256 du registre inchangé |
+| Compose config | Réussi |
+| Docker info / compose ps / Qdrant healthz | Moteur absent et connexion refusée ; intégrations réelles UNVERIFIED |
+
+Le contrôle des 32 passages emploie Qdrant en mémoire et des encodeurs factices,
+sans modèle téléchargé, inférence réelle ou Groq. La première tentative échouait
+sur l'usage non supporté d'un context manager QdrantClient ; reprise réussie avec
+fermeture explicite. Aucun benchmark réel : annotations en attente.
+
+Voir [rapport R11b](R11B_REPORT.md), [guide hybride](HYBRID_RETRIEVAL.md) et
+[plan de cinq commits](GIT_CHECKPOINT.md). Aucun staging, commit ou push effectué.
+R10/R11a/R11b implémentés hors ligne, serveur réel UNVERIFIED. Arrêt après R11b ;
+R11c — CrossEncoder Reranking est la prochaine proposition, à valider.
+
+## R11c — CrossEncoder et Query Rewriting (16 décembre 2026)
+
+R11b est accepté et R11c explicitement autorisé. Implémentation modulaire terminée :
+CrossEncoder CPU lazy/local-only, N=20, K=5, batching, contrôle de tokens sans
+troncature, logits non calibrés et traces préservant scores/rangs/provenance.
+La question originale sert au reranker et au pipeline RAG canonique existant.
+
+Réécriture optionnelle indépendante des modes Dense/Sparse/Hybrid/hybrid_reranked :
+chaîne LangChain/Groq, un appel maximum sans retry, API bloquée sans opt-in,
+focus extrait et ajouté à la question complète. Aucun fait lexical nouveau,
+conditions/nombres/dates conservés. Paraphrase/traduction libre exclue de cette
+stratégie conservative ; fallback explicite en cas de sortie invalide ou de panne.
+
+Baseline officielle ms-marco-MiniLM-L6-v2, révision
+233902d25c440f23af6f7d6e94d2946bac0bee0a ; config publique et API installée
+Sentence Transformers 5.7.0 vérifiées, aucune dépendance ajoutée. Modèle anglais :
+qualité FR/cross-lingue non validée ; alternative mMARCO multilingue documentée.
+
+**27 tests ciblés passent en 4.82s ; 326 tests complets passent en 22.53s.**
+Ruff, pip check et git diff --check passent. Le contrôle supplémentaire des 32
+passages réels passe avec cinq configurations, N=20/K=5 et huit filtres.
+Encodeurs, CrossEncoder et LLM factices, Qdrant mémoire ; citations et métadonnées
+canoniques, alias et SHA-256 du registre inchangés.
+
+Docker a été contrôlé une fois : moteur inaccessible. Poids et config du reranker
+épinglé absents du cache configuré. Inférences réelles, Groq rewriting et serveur
+restent UNVERIFIED. Aucun poids téléchargé ni appel Groq réel ; uniquement lecture
+des métadonnées et du petit config.json publics. Aucun benchmark R09 :
+50 questions et 63 qrels restent en attente de revue humaine.
+
+Le runner prépare cinq variantes et conserve les temps de reranking/réécriture
+ainsi que le nombre de fallbacks. Voir [rapport R11c](RERANKING_REWRITING.md)
+pour fichiers, commandes, limites et modèle multilingue proposé. Plan Git étendu
+d'un sixième commit ciblé ; aucun staging, commit ou push. Arrêt après R11c.
+
+## R11d — clôture technique de phase 4 (16 décembre 2026)
+
+R11c accepté ; R11d autorisé, réalisé et vérifié. Le runner prépare les cinq
+configurations, K=1/3/5/10 selon budget, MRR@K/MAP@K en plus des métriques existantes,
+latences moyenne/médiane/p95 et temps retrieval/reranking/rewriting.
+Erreurs techniques distinctes des listes vides ; abstention optionnelle via le
+pipeline canonique, sinon cas sans réponse explicitement non évalués.
+Le contexte LLM prévu est distingué de la profondeur d'évaluation et de N candidats.
+
+Exports CSV/JSON par question, synthèses globales/FR-EN/catégorie/type, erreurs et
+métadonnées Git/corpus/annotations/modèles/configs. Les graphiques n'acceptent que
+des exports réels complets, jamais les fixtures. Tests d'exports en répertoires
+temporaires, sans score ni graphique présenté comme résultat du projet.
+
+Contrôle unique : Docker et Qdrant indisponibles ; cache dense présent, caches
+BM25 et CrossEncoder absents ; clé Groq présente et modèle compatible configuré,
+sans appel réel ; 50/63/50 annotations R09 en attente. Aucun benchmark réel ni
+téléchargement de modèle. Extra evaluation déclaré/installé : Matplotlib 3.11.2.
+
+Validation : **55 tests ciblés en 12.01 s ; 339 tests complets en 26.03 s**.
+Ruff, pip check, git diff --check et validateur R09 passent.
+Phase 4 : **TECHNICALLY_CLOSED_OFFLINE**, performances réelles **UNVERIFIED**.
+Matrice, conventions, fichiers et commandes : [RETRIEVAL_BENCHMARK.md](RETRIEVAL_BENCHMARK.md).
+
+Aucun staging, commit ou push. Plan de commits complété par R11d.
+Arrêt après R11d ; R06 — SQL sécurisé/Text-to-SQL proposé, pas commencé.

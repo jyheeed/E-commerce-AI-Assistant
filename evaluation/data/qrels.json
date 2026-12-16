@@ -1,0 +1,580 @@
+{
+  "format_version": 1,
+  "dataset_id": "demoshop-retrieval-r09-v1",
+  "omitted_pair_relevance": 0,
+  "relevance_scale": {
+    "0": "non_relevant",
+    "1": "partially_relevant",
+    "2": "relevant",
+    "3": "directly_relevant_and_essential"
+  },
+  "qrels": [
+    {
+      "question_id": "q-001",
+      "passage_id": "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+      "relevance": 3,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-002",
+      "passage_id": "9ca18065-75d2-5907-8d1b-dee134daa9f1",
+      "relevance": 3,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-002",
+      "passage_id": "5c70d11f-6bd8-5cae-b4eb-da6981473d62",
+      "relevance": 3,
+      "document_id": "policy-warranty",
+      "document_version": "1.0.0",
+      "section_id": "WAR-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-003",
+      "passage_id": "d69960c3-030c-52fc-8bfe-dc40cc9ed91e",
+      "relevance": 3,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-004",
+      "passage_id": "f21c5471-57bb-5ed2-978d-6f3948be1169",
+      "relevance": 3,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-004",
+      "passage_id": "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+      "relevance": 2,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-005",
+      "passage_id": "9ca18065-75d2-5907-8d1b-dee134daa9f1",
+      "relevance": 3,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-007",
+      "passage_id": "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+      "relevance": 3,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-008",
+      "passage_id": "fc939bba-0591-5e63-9fae-064933efa33b",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-009",
+      "passage_id": "8d15ed86-a63e-503f-8f35-c39e98eb10ea",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-009",
+      "passage_id": "d69960c3-030c-52fc-8bfe-dc40cc9ed91e",
+      "relevance": 2,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-010",
+      "passage_id": "fc939bba-0591-5e63-9fae-064933efa33b",
+      "relevance": 2,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-010",
+      "passage_id": "f91d89ab-bcfa-587d-8c84-5ba40dc28872",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-011",
+      "passage_id": "e4988dbb-bcff-5e5f-909f-52b92b565a92",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-011",
+      "passage_id": "9b7294bc-a5db-5448-af92-b4ca12488c36",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-012",
+      "passage_id": "8d15ed86-a63e-503f-8f35-c39e98eb10ea",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-014",
+      "passage_id": "8d15ed86-a63e-503f-8f35-c39e98eb10ea",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-015",
+      "passage_id": "6234f114-51fe-5a42-ab85-20e19a71dad8",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-016",
+      "passage_id": "7ef5f1e6-2727-5803-9d55-7e12929c5bb6",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-017",
+      "passage_id": "9b7294bc-a5db-5448-af92-b4ca12488c36",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-018",
+      "passage_id": "9b7294bc-a5db-5448-af92-b4ca12488c36",
+      "relevance": 2,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-018",
+      "passage_id": "f91d89ab-bcfa-587d-8c84-5ba40dc28872",
+      "relevance": 3,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-020",
+      "passage_id": "7ef5f1e6-2727-5803-9d55-7e12929c5bb6",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-021",
+      "passage_id": "6234f114-51fe-5a42-ab85-20e19a71dad8",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-022",
+      "passage_id": "5fadafc4-6371-5e80-a6e6-1d5c21ec668a",
+      "relevance": 3,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-023",
+      "passage_id": "e9a4ebc9-7ec5-52f4-b1ef-cae4b8c1e8de",
+      "relevance": 3,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-024",
+      "passage_id": "dd8ffab8-d3a9-5dc8-a605-d7fe1a99b701",
+      "relevance": 3,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-025",
+      "passage_id": "5fadafc4-6371-5e80-a6e6-1d5c21ec668a",
+      "relevance": 2,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-025",
+      "passage_id": "fc4590d6-9912-5ad6-b73b-b4848872e6df",
+      "relevance": 3,
+      "document_id": "policy-payments",
+      "document_version": "1.0.0",
+      "section_id": "PAY-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-026",
+      "passage_id": "dd8ffab8-d3a9-5dc8-a605-d7fe1a99b701",
+      "relevance": 3,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-029",
+      "passage_id": "c4c829db-148e-59e6-8f2a-ec8bcb1b5424",
+      "relevance": 3,
+      "document_id": "policy-payments",
+      "document_version": "1.0.0",
+      "section_id": "PAY-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-030",
+      "passage_id": "8b8a3947-ec11-52ef-8864-f579ef4c41fb",
+      "relevance": 3,
+      "document_id": "policy-payments",
+      "document_version": "1.0.0",
+      "section_id": "PAY-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-031",
+      "passage_id": "fc4590d6-9912-5ad6-b73b-b4848872e6df",
+      "relevance": 3,
+      "document_id": "policy-payments",
+      "document_version": "1.0.0",
+      "section_id": "PAY-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-031",
+      "passage_id": "5fadafc4-6371-5e80-a6e6-1d5c21ec668a",
+      "relevance": 2,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-033",
+      "passage_id": "fc4590d6-9912-5ad6-b73b-b4848872e6df",
+      "relevance": 3,
+      "document_id": "policy-payments",
+      "document_version": "1.0.0",
+      "section_id": "PAY-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-034",
+      "passage_id": "e991101e-b8be-5edb-b6fc-afaeb37f2487",
+      "relevance": 3,
+      "document_id": "policy-payments",
+      "document_version": "1.0.0",
+      "section_id": "PAY-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-034",
+      "passage_id": "f91d89ab-bcfa-587d-8c84-5ba40dc28872",
+      "relevance": 2,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-035",
+      "passage_id": "b46f821c-74a3-521f-8290-fd513b3fe2f0",
+      "relevance": 3,
+      "document_id": "policy-cancellation",
+      "document_version": "1.0.0",
+      "section_id": "CAN-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-036",
+      "passage_id": "5283a763-e486-5ef6-9981-72d02477ce5b",
+      "relevance": 3,
+      "document_id": "policy-cancellation",
+      "document_version": "1.0.0",
+      "section_id": "CAN-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-037",
+      "passage_id": "ca8270fa-de61-59a8-bcb6-38eafbf31d5d",
+      "relevance": 3,
+      "document_id": "policy-cancellation",
+      "document_version": "1.0.0",
+      "section_id": "CAN-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-037",
+      "passage_id": "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+      "relevance": 2,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-037",
+      "passage_id": "d69960c3-030c-52fc-8bfe-dc40cc9ed91e",
+      "relevance": 1,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-038",
+      "passage_id": "f6f6fb0f-e519-5e76-901f-fa064829b5b7",
+      "relevance": 3,
+      "document_id": "policy-cancellation",
+      "document_version": "1.0.0",
+      "section_id": "CAN-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-039",
+      "passage_id": "5283a763-e486-5ef6-9981-72d02477ce5b",
+      "relevance": 3,
+      "document_id": "policy-cancellation",
+      "document_version": "1.0.0",
+      "section_id": "CAN-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-041",
+      "passage_id": "77a582cd-39d7-5c4a-84f4-67756b9e86dd",
+      "relevance": 3,
+      "document_id": "policy-support",
+      "document_version": "1.0.0",
+      "section_id": "SUP-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-042",
+      "passage_id": "dfbc8af4-4a09-542d-9164-7544a18fe34d",
+      "relevance": 3,
+      "document_id": "policy-support",
+      "document_version": "1.0.0",
+      "section_id": "SUP-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-043",
+      "passage_id": "8d2e9401-a262-500b-8d8d-bdd9c8cd906e",
+      "relevance": 3,
+      "document_id": "policy-support",
+      "document_version": "1.0.0",
+      "section_id": "SUP-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-043",
+      "passage_id": "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+      "relevance": 1,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-043",
+      "passage_id": "b46f821c-74a3-521f-8290-fd513b3fe2f0",
+      "relevance": 1,
+      "document_id": "policy-cancellation",
+      "document_version": "1.0.0",
+      "section_id": "CAN-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-043",
+      "passage_id": "9b7294bc-a5db-5448-af92-b4ca12488c36",
+      "relevance": 1,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-044",
+      "passage_id": "dfbc8af4-4a09-542d-9164-7544a18fe34d",
+      "relevance": 3,
+      "document_id": "policy-support",
+      "document_version": "1.0.0",
+      "section_id": "SUP-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-045",
+      "passage_id": "2f925ca4-14e7-56f0-a9e8-32d2f8bbfe88",
+      "relevance": 3,
+      "document_id": "policy-support",
+      "document_version": "1.0.0",
+      "section_id": "SUP-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-046",
+      "passage_id": "5c70d11f-6bd8-5cae-b4eb-da6981473d62",
+      "relevance": 3,
+      "document_id": "policy-warranty",
+      "document_version": "1.0.0",
+      "section_id": "WAR-01",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-047",
+      "passage_id": "c7baa766-71e6-5eb0-808c-4012a6c81682",
+      "relevance": 3,
+      "document_id": "policy-warranty",
+      "document_version": "1.0.0",
+      "section_id": "WAR-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-047",
+      "passage_id": "9ca18065-75d2-5907-8d1b-dee134daa9f1",
+      "relevance": 2,
+      "document_id": "policy-returns",
+      "document_version": "1.0.0",
+      "section_id": "RET-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-048",
+      "passage_id": "a8d687d5-3fd8-52b6-b544-00b9b9727f72",
+      "relevance": 3,
+      "document_id": "policy-warranty",
+      "document_version": "1.0.0",
+      "section_id": "WAR-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-048",
+      "passage_id": "f91d89ab-bcfa-587d-8c84-5ba40dc28872",
+      "relevance": 1,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-049",
+      "passage_id": "9129d656-b975-57cb-8618-600309bd66ca",
+      "relevance": 3,
+      "document_id": "policy-warranty",
+      "document_version": "1.0.0",
+      "section_id": "WAR-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-050",
+      "passage_id": "5389682c-e5ee-50c5-815b-721e28e73842",
+      "relevance": 3,
+      "document_id": "policy-delivery",
+      "document_version": "1.0.0",
+      "section_id": "DEL-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-050",
+      "passage_id": "a8d687d5-3fd8-52b6-b544-00b9b9727f72",
+      "relevance": 2,
+      "document_id": "policy-warranty",
+      "document_version": "1.0.0",
+      "section_id": "WAR-03",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-027",
+      "passage_id": "493597da-7580-58cc-aa16-b74496779fb6",
+      "relevance": 3,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-04",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-027",
+      "passage_id": "e9a4ebc9-7ec5-52f4-b1ef-cae4b8c1e8de",
+      "relevance": 2,
+      "document_id": "policy-shipping",
+      "document_version": "1.0.0",
+      "section_id": "SHP-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-048",
+      "passage_id": "8d15ed86-a63e-503f-8f35-c39e98eb10ea",
+      "relevance": 1,
+      "document_id": "policy-refunds",
+      "document_version": "1.0.0",
+      "section_id": "REF-02",
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}

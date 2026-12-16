@@ -28,7 +28,7 @@ aussi avoir des voisins ; l'abstention sera traitée et évaluée avec la géné
 | Révision fixée | 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 |
 | Vecteurs | 384 dimensions, normalisés |
 | Limite | 256 tokens par texte, troncature silencieuse refusée |
-| Inference | Sentence Transformers 5.7.0, Torch 2.15.0+cpu |
+| Inference | Sentence Transformers 5.7.0, Torch 2.15.0+cpu, Transformers 5.23.0, Tokenizers 0.23.3 |
 | Stockage | Client Qdrant 1.15.1, serveur Docker 1.15.5 |
 | Cache | .cache/models/, exclu de Git |
 
@@ -153,3 +153,20 @@ pas localement. Les mesures du 14 novembre ci-dessus restent des preuves
 historiques ; cette correction est validée avec Qdrant en mémoire et encodeur
 factice, sans réexécution du modèle ou du serveur réels. Voir
 [l'audit complet](PROJECT_AUDIT.md).
+
+## R10 — Versionner les bibliothèques d'inférence (15 décembre 2026)
+
+`EmbeddingSpec` enregistre aussi les versions de Transformers et Tokenizers ;
+comme les versions Sentence Transformers et Torch, elles font partie de
+`snapshot_fingerprint`. L'owner passe à `ecommerce-assistant/dense-v2`, ce qui
+empêche une empreinte calculée sous le contrat précédent d'être réutilisée.
+Les modifications n'altèrent pas les collections : une synchronisation future
+construira un nouveau snapshot, basculera l'alias après vérification et gardera
+l'ancienne collection.
+
+La compatibilité de migration a été vérifiée avec Qdrant en mémoire, incluant la
+conservation d'un alias/collection dense historique et l'invalidation après une
+mise à jour de Tokenizers. Le serveur réel n'était pas disponible le 15 décembre ;
+aucune migration d'index réel n'a donc été exécutée. Les dépendances/transitives
+exactes du venv sont dans `requirements-phase3c.lock.txt`. FastEmbed, le schéma
+sparse et la recherche hybride restent hors de ce jalon.

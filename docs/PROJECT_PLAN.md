@@ -1,26 +1,33 @@
 # Plan de réalisation
 
-Reprise du 19 novembre 2026 : [audit vérifié](PROJECT_AUDIT.md) et
-[roadmap priorisée avec critères d'acceptation](ROADMAP.md). Correction 3C de
-cohérence d'index validée par 90 tests hors ligne ; moteur Docker actuellement
-inaccessible pendant l'audit. Le contrat 3D hors ligne est désormais implémenté :
+Reprise actualisée le 15 décembre 2026 : [audit de phase 0](PROJECT_AUDIT.md) et
+[roadmap priorisée avec critères d'acceptation](ROADMAP.md). Le checkpoint de phase 3
+est publié. Après autorisation, R10 a été implémenté et testé hors ligne (217 tests
+à ce jalon) ; après R09, la suite complète compte 231 tests. Le moteur Docker est
+inaccessible lors du contrôle courant. La
+correction 3C de cohérence d'index et le contrat 3D sont documentés ci-dessous avec
+leurs résultats historiques. Le contrat 3D hors ligne est implémenté :
 137 tests passaient à R04a, dont 47 cas de réponses/citations. R04b ajoute
 l'adaptateur LangChain/Groq testé hors ligne et le script de smoke explicite.
 R05.1 a validé le scénario de retour avec Groq et Qdrant réels après correction
 du transport des citations : 198 tests réussis, retest answered et citation RET-01.
 La phase 3 est clôturée sur ses critères convenus : voir
 [PHASE3_CLOSURE.md](PHASE3_CLOSURE.md) et [R05_VALIDATION.md](R05_VALIDATION.md).
-Les phases 4 et suivantes restent soumises à validation.
+R10, R11a BM25 et R11b Hybrid Retrieval sont implémentés hors ligne ; les intégrations
+Qdrant réelles restent UNVERIFIED. R09 est préparé et ses propositions d'encodage
+restent en attente de revue humaine. R11c et R11d sont réalisés ; la phase 4 est
+clôturée techniquement hors ligne, performances réelles UNVERIFIED. Voir
+[RETRIEVAL_BENCHMARK.md](RETRIEVAL_BENCHMARK.md). R06 reste à autoriser.
 
 ## Jalons et critères d'acceptation
 
 | Phase | Entrées et notions | Livrable vérifiable | État |
 |---|---|---|---|
-| 0 Audit | Workspace, Git, Python, Docker, consignes et cours | Prérequis constatés et architecture documentée | Audit réalisé |
+| 0 Audit | Workspace, Git, Python, Docker, consignes et cours | Prérequis constatés et architecture documentée | Mis à jour le 15 décembre 2026 |
 | 1 Initialisation | Venv existant, configuration, packaging | Installation minimale, tests hors ligne, Compose validé | Socle vérifié ; Docker/Qdrant réels vérifiés en R05 |
 | 2 Données | CSV Olist obtenus par procédure documentée | Profil qualité, schéma, import SQLite et SQL de référence testés | Réalisé ; utilisateur a autorisé la suite |
 | 3 RAG baseline | Politiques synthétiques, modèles et Qdrant | Ingestion PDF/TXT/MD, métadonnées, versions, dense et réponses citées | Clôturée ; R05.1 réel daté et 214 tests offline ; v3 de présentation non retestée en réel |
-| 4 Retrieval | Baseline et jugements de pertinence | BM25, hybride, CrossEncoder et comparaison préliminaire | Conçue dans PHASE4_PLAN ; implémentation à autoriser |
+| 4 Retrieval | Baseline et jugements de pertinence | BM25, hybride, CrossEncoder et comparaison préliminaire | R10, R11a et R11b implémentés hors ligne ; intégrations réelles UNVERIFIED ; R09 corrigé sous forme de propositions, revue humaine en attente ; R11c implémenté hors ligne (CrossEncoder + rewriting extractif) ; R11d finalisé ; clôture technique hors ligne, validation scientifique UNVERIFIED |
 | 5 MCP et agent | Services SQL et retrieval testés | Trois outils, client MCP réel, routage SQL/RAG/hybride | Conçue dans AGENT_DESIGN ; pas encore implémentée |
 | 6 Benchmark | Au moins 50 questions revues et références | Métriques retrieval/génération, erreurs, configurations et plots | À faire |
 | 7 Streamlit | Agent et expériences fonctionnels | Chat, sources, documents, analytics et dashboard | À faire |

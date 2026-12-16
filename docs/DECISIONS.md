@@ -334,3 +334,84 @@ ne prouvent pas un index hybride. Préserver le dense, les anciennes collections
 les UUID, filtres et refus de mismatch pendant la future extension. La phase 5
 exigera SELECT parsé, allowlist, authorizer et limites avant exposition MCP, puis
 un vrai client/protocole et un graphe borné. Aucun de ces outils n'est ajouté ici.
+
+## ADR-010 — Empreinte dense v2 avec versions des bibliothèques d'inférence (15 décembre 2026)
+
+Après autorisation explicite de R10, `EmbeddingSpec` enregistre les versions
+Transformers et Tokenizers en plus de Sentence Transformers et Torch. Ces champs
+sont inclus automatiquement dans `snapshot_fingerprint`. L'owner dense passe à
+`ecommerce-assistant/dense-v2` afin que le contrat modifié ne puisse pas réutiliser
+un snapshot de l'ancien format.
+
+Un changement de version invalide le snapshot : la prochaine synchronisation devra
+construire et vérifier une nouvelle collection avant de basculer l'alias. Les
+anciennes collections ne sont pas supprimées. Les tests in-memory couvrent le
+changement de fingerprint, la migration d'un alias dense v1 et la rétention de
+l'ancienne collection. Le serveur réel n'étant pas disponible, aucune migration
+Qdrant réelle n'est déclarée validée.
+
+Aucune dépendance directe n'est ajoutée : `sentence-transformers` requiert
+Transformers et Tokenizers, et le lock 3C capture les versions observées
+(Transformers 5.23.0, Tokenizers 0.23.3). Le contrat sparse/hybride reste à
+spécifier après vérification de FastEmbed ; R10 ne prétend pas ajouter BM25.
+
+## ADR-011 — Fusion RRF et corpus logique commun (16 décembre 2026)
+
+Réutiliser DensePolicyIndex et SparsePolicyIndex avec leurs alias/snapshots
+distincts, et comparer un corpus_fingerprint indépendant des modèles. Le helper
+hash tous les chunks actifs (texte et métadonnées complètes), pas seulement
+les résultats retournés. Les contrats d'inférence et chaque snapshot de branche
+restent vérifiés séparément ; un identifiant dense n'est pas une preuve hybride.
+
+Fusion par UUID avec somme 1/(c+rang), c=60, égalités par meilleur rang puis UUID.
+Conserver les scores et rangs d'origine sans addition de cosinus/BM25. Refuser
+explicitement les incohérences de corpus, contenu, filtres et provenance ; ne pas
+transformer une panne technique en abstention. Les preuves rejoignent le même
+assemble_answer et l'adaptateur LangChain/Groq, sans seconde chaîne concurrente.
+
+R09 reste PENDING_HUMAN_REVIEW. Les remplacements textuels perdus font l'objet
+de propositions linguistiques documentées ; la sonde us-ascii reproduit un
+mécanisme de perte sans prouver son origine historique. Aucun score de qualité
+publié. Tests avec Qdrant mémoire et encodeurs factices ; réel UNVERIFIED.
+
+## ADR-012 — Reranking sans réindexation et réécriture extractive (16 décembre 2026)
+
+R11c ajoute un service d'exécution au-dessus des index existants : RRF fournit
+au plus N candidats au CrossEncoder, qui conserve les preuves et classe par logits
+bruts, puis par rang antérieur/UUID en cas d'égalité. Baseline anglaise MiniLM-L6
+épinglée, CPU/batching/cache local-only, erreurs explicites et contrôle de tokens.
+Le modèle et sa révision restent configurables ; une alternative mMARCO multilingue
+est documentée sans installation ou sélection automatique.
+
+La réécriture LangChain/Groq reste indépendante des quatre modes. Pour conserver
+les contraintes sans prétendre vérifier sémantiquement une paraphrase libre,
+le LLM extrait un focus de la question ; le code conserve la question complète
+et ajoute seulement ce focus vérifié. Un appel maximum, timeout et aucune API
+sans opt-in. Les échecs gardent la question originale avec un statut explicite.
+Le reranker et le générateur reçoivent toujours la question originale.
+
+Le runner prépare cinq variantes et trace les temps de chaque étape et les
+fallbacks. Aucun gain de pertinence annoncé sans revue humaine R09 et inférences
+réelles. Un seul pipeline de génération et validateur canonique sont conservés.
+
+## ADR-013 — Benchmark reproductible et clôture technique distincte (16 décembre 2026)
+
+Finaliser le runner existant plutôt qu'un second pipeline : recherche à profondeur
+maximale puis métriques par préfixes, mêmes questions/filtres pour cinq variantes.
+MRR et AP sont aussi calculés par K ; les conventions sont documentées et vérifiées
+manuellement. Les erreurs sont des observations distinctes ; les moyennes de
+pertinence ne couvrent que les tentatives answerable réussies avec effectifs visibles.
+
+Distinguer N candidats, profondeur d'évaluation et plafond de contexte LLM prévu.
+Ne pas déduire une abstention d'un résultat vide : réutiliser generate_answer en
+option pour les cas sans réponse, sinon marquer non évalué. Mesurer directement
+retrieval, reranking et rewriting, conserver moyenne/médiane/p95 et fallbacks.
+
+Exporter en UTF-8 les observations, synthèses et métadonnées versionnées dans un
+répertoire neuf ignoré par Git. Les figures exigent un run réel complet ; refuser
+fixtures et erreurs. Réserver test à l'évaluation finale ; la CLI exige tout le
+development validé humainement avant tout client/API/modèle.
+
+La phase 4 est clôturée techniquement hors ligne après R11d, sans validation
+scientifique fictive. Docker/Qdrant, caches BM25/CrossEncoder et revue R09 restent
+bloquants au benchmark réel. Proposer R06 sans le commencer automatiquement.

@@ -1,0 +1,1041 @@
+{
+  "format_version": 1,
+  "dataset_id": "demoshop-retrieval-r09-v1",
+  "annotation_status": "PENDING_HUMAN_REVIEW",
+  "expected_question_count": 50,
+  "questions": [
+    {
+      "question_id": "q-001",
+      "text": "How long after delivery can I request a change-of-mind return, and how is day zero counted?",
+      "language": "en",
+      "category": "returns",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "return_request_deadline",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-002",
+      "text": "Un article d’hygiène scellé ouvert est-il automatiquement écarté si je signale un défaut ?",
+      "language": "fr",
+      "category": "returns",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "hygiene_exclusion_vs_defect",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "9ca18065-75d2-5907-8d1b-dee134daa9f1",
+        "5c70d11f-6bd8-5cae-b4eb-da6981473d62"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-003",
+      "text": "After return authorization, by when must I hand the parcel to the carrier, and who supplies the label?",
+      "language": "en",
+      "category": "returns",
+      "question_type": "lexical",
+      "split": "development",
+      "intent_group": "authorized_parcel_handoff",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "d69960c3-030c-52fc-8bfe-dc40cc9ed91e"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-004",
+      "text": "Si je reçois un article incorrect ou abîmé pendant le transport, le signalement sous 48 heures réduit-il mon délai de retour et qui paie le renvoi ?",
+      "language": "fr",
+      "category": "returns",
+      "question_type": "conditional",
+      "split": "development",
+      "intent_group": "damaged_item_reporting_window",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "f21c5471-57bb-5ed2-978d-6f3948be1169",
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-005",
+      "text": "Quelles conditions un article doit-il respecter pour un retour de convenance ?",
+      "language": "fr",
+      "category": "returns",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "change_of_mind_item_eligibility",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "9ca18065-75d2-5907-8d1b-dee134daa9f1"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-006",
+      "text": "What return authorization number has been issued for order DS-1048?",
+      "language": "en",
+      "category": "returns",
+      "question_type": "unanswerable",
+      "split": "test",
+      "intent_group": "order_specific_return_authorization",
+      "answerability": "unanswerable",
+      "source_document_versions": [],
+      "relevant_passage_ids": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-007",
+      "text": "Quels renseignements doivent figurer dans une demande de retour ?",
+      "language": "fr",
+      "category": "returns",
+      "question_type": "paraphrased",
+      "split": "test",
+      "intent_group": "return_request_required_information",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-008",
+      "text": "How long does inspection take after a return reaches the warehouse, and what happens next?",
+      "language": "en",
+      "category": "refunds",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "warehouse_inspection_target",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "fc939bba-0591-5e63-9fae-064933efa33b"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-009",
+      "text": "Pour un retour de convenance approuvé, les frais de livraison initiaux sont-ils remboursés et que devient le coût de l’étiquette retour ?",
+      "language": "fr",
+      "category": "refunds",
+      "question_type": "conditional",
+      "split": "development",
+      "intent_group": "change_of_mind_shipping_refund",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea",
+        "d69960c3-030c-52fc-8bfe-dc40cc9ed91e"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-010",
+      "text": "Are inspection, refund initiation, and provider settlement one five-day period?",
+      "language": "en",
+      "category": "refunds",
+      "question_type": "lexical",
+      "split": "development",
+      "intent_group": "refund_stage_timing",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "fc939bba-0591-5e63-9fae-064933efa33b",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-011",
+      "text": "Pour un colis confirmé perdu avant réception, faut-il le renvoyer pour obtenir un remboursement ?",
+      "language": "fr",
+      "category": "refunds",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "lost_shipment_refund_without_return",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "e4988dbb-bcff-5e5f-909f-52b92b565a92",
+        "9b7294bc-a5db-5448-af92-b4ca12488c36"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-012",
+      "text": "How is the merchandise amount for an approved return calculated when a discount was applied?",
+      "language": "en",
+      "category": "refunds",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "discounted_refund_amount",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-013",
+      "text": "Peux-tu confirmer l??tat actuel du remboursement de la commande DS-1048 ?",
+      "language": "fr",
+      "category": "refunds",
+      "question_type": "unanswerable",
+      "split": "test",
+      "intent_group": "order_specific_refund_status",
+      "answerability": "unanswerable",
+      "source_document_versions": [],
+      "relevant_passage_ids": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-014",
+      "text": "How are outbound shipping costs allocated when a mixed parcel contains both accepted and rejected items?",
+      "language": "en",
+      "category": "refunds",
+      "question_type": "conditional",
+      "split": "test",
+      "intent_group": "mixed_parcel_shipping_allocation",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-015",
+      "text": "When does DemoShop provide tracking, and what should a customer check when receiving a parcel?",
+      "language": "en",
+      "category": "delivery",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "tracking_reference_and_receipt_checks",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "6234f114-51fe-5a42-ab85-20e19a71dad8"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-016",
+      "text": "Que faire si l’estimation de livraison est dépassée ou si le suivi reste inchangé ?",
+      "language": "fr",
+      "category": "delivery",
+      "question_type": "conditional",
+      "split": "development",
+      "intent_group": "stale_tracking_and_delay",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "7ef5f1e6-2727-5803-9d55-7e12929c5bb6"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-017",
+      "text": "For a reported non-receipt, what is the investigation target and what choices follow a confirmed loss?",
+      "language": "en",
+      "category": "delivery",
+      "question_type": "lexical",
+      "split": "development",
+      "intent_group": "missing_shipment_investigation",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "9b7294bc-a5db-5448-af92-b4ca12488c36"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-018",
+      "text": "Après confirmation de perte, quand le remboursement est-il approuvé et combien de temps le prestataire peut-il mettre à afficher les fonds ?",
+      "language": "fr",
+      "category": "delivery",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "lost_shipment_refund_settlement",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "9b7294bc-a5db-5448-af92-b4ca12488c36",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-019",
+      "text": "What delivery address is recorded for order DS-1048?",
+      "language": "en",
+      "category": "delivery",
+      "question_type": "unanswerable",
+      "split": "test",
+      "intent_group": "order_specific_delivery_address",
+      "answerability": "unanswerable",
+      "source_document_versions": [],
+      "relevant_passage_ids": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-020",
+      "text": "Combien de tentatives de livraison le transporteur effectue-t-il si le destinataire est absent ?",
+      "language": "fr",
+      "category": "delivery",
+      "question_type": "paraphrased",
+      "split": "test",
+      "intent_group": "carrier_delivery_attempts",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "7ef5f1e6-2727-5803-9d55-7e12929c5bb6"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-021",
+      "text": "Un statut transporteur « livré » suffit-il à prouver qu’un colis contesté a été reçu ?",
+      "language": "fr",
+      "category": "delivery",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "delivered_scan_dispute",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "6234f114-51fe-5a42-ab85-20e19a71dad8"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-022",
+      "text": "Where does DemoShop ship, and how long is order preparation after payment confirmation?",
+      "language": "en",
+      "category": "shipping",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "shipping_service_area_and_preparation",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "5fadafc4-6371-5e80-a6e6-1d5c21ec668a"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-023",
+      "text": "Quels sont les délais de transit estimés pour les options standard et express, et quand commencent-ils ?",
+      "language": "fr",
+      "category": "shipping",
+      "question_type": "paraphrased",
+      "split": "development",
+      "intent_group": "standard_express_transit_windows",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "e9a4ebc9-7ec5-52f4-b1ef-cae4b8c1e8de"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-024",
+      "text": "What are the standard and express shipping charges, including the free-shipping threshold?",
+      "language": "en",
+      "category": "shipping",
+      "question_type": "lexical",
+      "split": "development",
+      "intent_group": "shipping_charges_and_threshold",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "dd8ffab8-d3a9-5dc8-a605-d7fe1a99b701"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-025",
+      "text": "Le délai de préparation commence-t-il à la création de la commande ou à la confirmation du paiement, notamment pour un boleto ?",
+      "language": "fr",
+      "category": "shipping",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "boleto_confirmation_to_preparation",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "5fadafc4-6371-5e80-a6e6-1d5c21ec668a",
+        "fc4590d6-9912-5ad6-b73b-b4848872e6df"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-026",
+      "text": "At what point is the merchandise subtotal measured for the free standard-shipping threshold?",
+      "language": "en",
+      "category": "shipping",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "discounted_subtotal_threshold",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "dd8ffab8-d3a9-5dc8-a605-d7fe1a99b701"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-027",
+      "text": "Une moyenne achat-livraison des commandes Olist suffit-elle à vérifier si une estimation de transit post-expédition de DemoShop a été respectée ?",
+      "language": "fr",
+      "category": "shipping",
+      "question_type": "conditional",
+      "split": "test",
+      "intent_group": "historical_olist_vs_demoshop_shipping",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "493597da-7580-58cc-aa16-b74496779fb6",
+        "e9a4ebc9-7ec5-52f4-b1ef-cae4b8c1e8de"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-028",
+      "text": "What is the exact delivery date for order DS-1048?",
+      "language": "en",
+      "category": "shipping",
+      "question_type": "unanswerable",
+      "split": "test",
+      "intent_group": "order_specific_arrival_date",
+      "answerability": "unanswerable",
+      "source_document_versions": [],
+      "relevant_passage_ids": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-029",
+      "text": "Which payment methods and currency does the DemoShop scenario specify?",
+      "language": "en",
+      "category": "payments",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "payment_methods_and_currency",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "c4c829db-148e-59e6-8f2a-ec8bcb1b5424"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-030",
+      "text": "Quels moyens de paiement peuvent être fractionnés sans intérêts, et sous quelles conditions ?",
+      "language": "fr",
+      "category": "payments",
+      "question_type": "lexical",
+      "split": "development",
+      "intent_group": "payment_installments",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "8b8a3947-ec11-52ef-8864-f579ef4c41fb"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-031",
+      "text": "When is a boleto payment confirmed, and does preparation begin before confirmation?",
+      "language": "en",
+      "category": "payments",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "boleto_confirmation_timing",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "fc4590d6-9912-5ad6-b73b-b4848872e6df",
+        "5fadafc4-6371-5e80-a6e6-1d5c21ec668a"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-032",
+      "text": "Le paiement Pix de la commande DS-1048 a-t-il ?t? autoris? par le prestataire ?",
+      "language": "fr",
+      "category": "payments",
+      "question_type": "unanswerable",
+      "split": "development",
+      "intent_group": "order_specific_pix_authorization",
+      "answerability": "unanswerable",
+      "source_document_versions": [],
+      "relevant_passage_ids": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-033",
+      "text": "What confirms a credit-card or Pix payment, and does an authorization failure count as confirmation?",
+      "language": "en",
+      "category": "payments",
+      "question_type": "conditional",
+      "split": "test",
+      "intent_group": "provider_confirmation_notice",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "fc4590d6-9912-5ad6-b73b-b4848872e6df"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-034",
+      "text": "Sur quel moyen un remboursement est-il envoyé, et quelles données sensibles ne faut-il jamais transmettre au support ?",
+      "language": "fr",
+      "category": "payments",
+      "question_type": "multi_document",
+      "split": "test",
+      "intent_group": "refund_destination_and_sensitive_data",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "e991101e-b8be-5edb-b6fc-afaeb37f2487",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-035",
+      "text": "When is a cancellation request accepted while an order is awaiting payment or being prepared?",
+      "language": "en",
+      "category": "cancellation",
+      "question_type": "conditional",
+      "split": "development",
+      "intent_group": "pre_dispatch_cancellation_acceptance",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "b46f821c-74a3-521f-8290-fd513b3fe2f0"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-036",
+      "text": "Pour une annulation acceptée avant expédition sur une commande payée, quels montants sont remboursés et faut-il retourner le colis ?",
+      "language": "fr",
+      "category": "cancellation",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "accepted_paid_cancellation_refund",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "5283a763-e486-5ef6-9981-72d02477ce5b"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-037",
+      "text": "What should a customer do after dispatch if they still want to return the order?",
+      "language": "en",
+      "category": "cancellation",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "post_dispatch_return_route",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "ca8270fa-de61-59a8-bcb6-38eafbf31d5d",
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+        "d69960c3-030c-52fc-8bfe-dc40cc9ed91e"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-038",
+      "text": "Un assistant peut-il affirmer qu’il a annulé une commande sans outil opérationnel vérifié ?",
+      "language": "fr",
+      "category": "cancellation",
+      "question_type": "lexical",
+      "split": "development",
+      "intent_group": "assistant_cancellation_claim",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "f6f6fb0f-e519-5e76-901f-fa064829b5b7"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-039",
+      "text": "Does cancelling an unpaid order create a refund?",
+      "language": "en",
+      "category": "cancellation",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "unpaid_cancellation_refund",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "5283a763-e486-5ef6-9981-72d02477ce5b"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-040",
+      "text": "La commande DS-1048 est-elle déjà annulée ?",
+      "language": "fr",
+      "category": "cancellation",
+      "question_type": "unanswerable",
+      "split": "test",
+      "intent_group": "order_specific_cancellation_status",
+      "answerability": "unanswerable",
+      "source_document_versions": [],
+      "relevant_passage_ids": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-041",
+      "text": "What are support hours, and is the two-business-day target a promise to resolve the issue?",
+      "language": "en",
+      "category": "support",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "support_hours_and_response_target",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "77a582cd-39d7-5c4a-84f4-67756b9e86dd"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-042",
+      "text": "Que faut-il inclure dans une demande au support, et quelles données ne faut-il pas envoyer ?",
+      "language": "fr",
+      "category": "support",
+      "question_type": "paraphrased",
+      "split": "development",
+      "intent_group": "support_request_information",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "dfbc8af4-4a09-542d-9164-7544a18fe34d"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-043",
+      "text": "Vers quelle procédure le support oriente-t-il une demande de retour, d’annulation ou de colis manquant ?",
+      "language": "fr",
+      "category": "support",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "support_issue_routing",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "8d2e9401-a262-500b-8d8d-bdd9c8cd906e",
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+        "b46f821c-74a3-521f-8290-fd513b3fe2f0",
+        "9b7294bc-a5db-5448-af92-b4ca12488c36"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-044",
+      "text": "La base fournit-elle un numéro de téléphone, une adresse e-mail ou un portail réel du support ?",
+      "language": "fr",
+      "category": "support",
+      "question_type": "conditional",
+      "split": "test",
+      "intent_group": "support_contact_channels",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "dfbc8af4-4a09-542d-9164-7544a18fe34d"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-045",
+      "text": "What should the assistant do when the policy documents do not specify a rule?",
+      "language": "en",
+      "category": "support",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "unspecified_policy_handling",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "2f925ca4-14e7-56f0-a9e8-32d2f8bbfe88"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-046",
+      "text": "How long is the defect-reporting window, and is delivery day included as day one?",
+      "language": "en",
+      "category": "warranty",
+      "question_type": "factual",
+      "split": "development",
+      "intent_group": "defect_reporting_window",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "5c70d11f-6bd8-5cae-b4eb-da6981473d62"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-047",
+      "text": "Quels éléments aideront l’évaluation d’un défaut, et l’exclusion du retour de convenance annule-t-elle cette évaluation ?",
+      "language": "fr",
+      "category": "warranty",
+      "question_type": "conditional",
+      "split": "development",
+      "intent_group": "defect_assessment_and_exclusions",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "c7baa766-71e6-5eb0-808c-4012a6c81682",
+        "9ca18065-75d2-5907-8d1b-dee134daa9f1"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-048",
+      "text": "What remedies are available for a confirmed covered defect, and is a repair deadline specified?",
+      "language": "en",
+      "category": "warranty",
+      "question_type": "multi_document",
+      "split": "development",
+      "intent_group": "defect_remedies_and_timing",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "a8d687d5-3fd8-52b6-b544-00b9b9727f72",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872",
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-049",
+      "text": "Cette garantie fictive établit-elle les droits légaux applicables dans mon pays ?",
+      "language": "fr",
+      "category": "warranty",
+      "question_type": "factual",
+      "split": "test",
+      "intent_group": "warranty_legal_scope",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "9129d656-b975-57cb-8618-600309bd66ca"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-050",
+      "text": "Can you confirm that a replacement is in stock today?",
+      "language": "en",
+      "category": "warranty",
+      "question_type": "conditional",
+      "split": "test",
+      "intent_group": "replacement_stock_availability",
+      "answerability": "answerable",
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "relevant_passage_ids": [
+        "5389682c-e5ee-50c5-815b-721e28e73842",
+        "a8d687d5-3fd8-52b6-b544-00b9b9727f72"
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}

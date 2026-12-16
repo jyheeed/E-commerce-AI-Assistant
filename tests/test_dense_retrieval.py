@@ -25,7 +25,8 @@ class FakeEmbedder:
     def __init__(self):
         self.spec = EmbeddingSpec(model_id="test-encoder", revision="test-revision", dimension=3,
                                   max_sequence_length=1000, encoder_version="test",
-                                  torch_version="test", device="cpu")
+                                  torch_version="test", transformers_version="test",
+                                  tokenizers_version="test", device="cpu")
         self.calls = 0
 
     def encode(self, texts):
@@ -69,6 +70,49 @@ def test_snapshot_sync_is_idempotent_and_search_preserves_evidence(dense_setup):
     assert "RET-01" in hit.citation
     assert "page" not in hit.citation
     assert 0 < hit.score <= 1.000001
+
+
+@pytest.mark.parametrize("library", ["transformers_version", "tokenizers_version"])
+def test_inference_library_change_publishes_new_snapshot_and_retains_old(dense_setup, library):
+    _, _, registry, embedder, client, index = dense_setup
+    first = index.synchronize(registry)
+    embedder.spec = embedder.spec.model_copy(update={library: "test-next"})
+
+    second = index.synchronize(registry)
+
+    assert second["collection"] != first["collection"]
+    assert second["embedded_chunks"] == second["active_chunks"]
+    assert client.collection_exists(first["collection"])
+    assert index._target() == second["collection"]
+    result = index.search(registry, PolicySearchRequest(query="return"))
+    assert getattr(result.embedding, library) == "test-next"
+
+
+def test_dense_v1_alias_migrates_without_deleting_its_collection(dense_setup):
+    _, _, registry, _, client, index = dense_setup
+    legacy_collection = "test_policies__dense_legacy"
+    client.create_collection(legacy_collection, vectors_config=models.VectorParams(
+        size=3, distance=models.Distance.COSINE
+    ))
+    client.update_collection_aliases(change_aliases_operations=[
+        models.CreateAliasOperation(create_alias=models.CreateAlias(
+            collection_name=legacy_collection, alias_name="test_policies"
+        ))
+    ])
+    legacy_id = "00000000-0000-0000-0000-000000000001"
+    client.upsert(collection_name=legacy_collection, points=[models.PointStruct(
+        id=legacy_id, vector=[1.0, 0.0, 0.0],
+        payload={"owner": "ecommerce-assistant/dense-v1"},
+    )])
+
+    report = index.synchronize(registry)
+
+    assert report["collection"] != legacy_collection
+    assert client.collection_exists(legacy_collection)
+    points, _ = client.scroll(legacy_collection, limit=1, with_payload=True)
+    assert points[0].id == legacy_id
+    assert points[0].payload == {"owner": "ecommerce-assistant/dense-v1"}
+    assert index._target() == report["collection"]
 
 
 def test_missing_index_and_unknown_filters(dense_setup):

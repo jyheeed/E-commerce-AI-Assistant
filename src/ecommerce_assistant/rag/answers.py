@@ -6,10 +6,12 @@ from ecommerce_assistant.rag.models import (
     AnswerDraft,
     CitationFailureCode,
     CitationReference,
+    RetrievalTrace,
     StructuredAnswer,
     ValidatedCitation,
 )
 from ecommerce_assistant.retrieval.dense import PolicySearchResponse, snapshot_fingerprint
+from ecommerce_assistant.retrieval.snapshot import corpus_fingerprint
 
 
 class CitationValidationError(ValueError):
@@ -70,6 +72,16 @@ def assemble_answer(
             "Retrieval snapshot or embedding differs from authorized state",
             code="snapshot_mismatch" if retrieval.snapshot != snapshot else "embedding_mismatch",
         )
+    expected_corpus = corpus_fingerprint(chunks)
+    if (
+        retrieval.method != "dense" and retrieval.corpus_snapshot != expected_corpus
+        or retrieval.corpus_snapshot is not None
+        and retrieval.corpus_snapshot != expected_corpus
+    ):
+        raise CitationValidationError(
+            "Retrieval corpus fingerprint differs from the authorized active sources",
+            code="snapshot_mismatch",
+        )
 
     retrieved: dict[str, PolicyChunk] = {}
     for hit in retrieval.hits:
@@ -115,4 +127,27 @@ def assemble_answer(
         status=draft.status, text=draft.text, abstention_reason=draft.abstention_reason,
         error_code=draft.error_code, query=retrieval.query, snapshot=snapshot,
         embedding=embedding, retrieved_chunk_ids=tuple(sorted(retrieved)), citations=citations,
+        retrieval_method=retrieval.method,
+        corpus_snapshot=retrieval.corpus_snapshot,
+        dense_snapshot=retrieval.dense_snapshot,
+        sparse_snapshot=retrieval.sparse_snapshot,
+        dense_embedding=retrieval.dense_embedding,
+        sparse_embedding=retrieval.sparse_embedding,
+        rrf_constant=retrieval.rrf_constant,
+        reranking=retrieval.reranking,
+        rewrite=retrieval.rewrite,
+        retrieval_trace=tuple(
+            RetrievalTrace(
+                passage_id=hit.chunk.metadata.chunk_id,
+                rank=hit.rank or rank,
+                dense_rank=hit.dense_rank,
+                sparse_rank=hit.sparse_rank,
+                dense_score=hit.dense_score,
+                sparse_score=hit.sparse_score,
+                rrf_score=hit.rrf_score,
+                pre_rerank_rank=hit.pre_rerank_rank,
+                cross_encoder_score=hit.cross_encoder_score,
+            )
+            for rank, hit in enumerate(retrieval.hits, start=1)
+        ),
     )

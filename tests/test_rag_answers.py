@@ -43,7 +43,8 @@ def answer_context(policy_sources, tmp_path: Path):
     chunks = read_active_chunks(registry)
     embedding = EmbeddingSpec(
         model_id="test", revision="test", dimension=3, max_sequence_length=1000,
-        encoder_version="test", torch_version="test", device="cpu",
+        encoder_version="test", torch_version="test", transformers_version="test",
+        tokenizers_version="test", device="cpu",
     )
     retrieval = make_retrieval(chunks, embedding)
     return chunks, embedding, retrieval

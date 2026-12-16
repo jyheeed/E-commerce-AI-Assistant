@@ -5,15 +5,20 @@ import json
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, StrictInt
 from qdrant_client import QdrantClient, models
 
 from ecommerce_assistant.embeddings.dense import DenseEmbedder, EmbeddingSpec, validate_vectors
+from ecommerce_assistant.embeddings.sparse import SparseEmbeddingSpec
 from ecommerce_assistant.ingestion.chunking import PolicyChunk
 from ecommerce_assistant.ingestion.policies import PolicyCategory
 from ecommerce_assistant.ingestion.registry import read_active_chunks
+from ecommerce_assistant.retrieval.filters import policy_metadata_filter
+from ecommerce_assistant.retrieval.snapshot import corpus_fingerprint
+from ecommerce_assistant.retrieval.traces import RerankingTrace, RewriteTrace
 
-OWNER = "ecommerce-assistant/dense-v1"
+OWNER = "ecommerce-assistant/dense-v2"
+RetrievalMethod = Literal["dense", "sparse", "hybrid", "hybrid_reranked"]
 
 
 class PolicySearchRequest(BaseModel):
@@ -27,22 +32,50 @@ class PolicySearchRequest(BaseModel):
     version: str | None = Field(default=None, min_length=1)
 
 
-class PolicyHit(BaseModel):
-    """Retrieved evidence, with a cosine similarity score rather than a probability."""
+class PolicySearchFilters(BaseModel):
+    """Echo the allowlisted filters used by a retrieval branch."""
 
-    score: float
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    category: PolicyCategory | None = None
+    document_id: str | None = None
+    version: str | None = None
+
+
+class PolicyHit(BaseModel):
+    """Retrieved evidence with method-specific scores and optional fusion trace."""
+
+    score: FiniteFloat
     chunk: PolicyChunk
     citation: str
+    rank: StrictInt | None = Field(default=None, ge=1)
+    dense_rank: StrictInt | None = Field(default=None, ge=1)
+    sparse_rank: StrictInt | None = Field(default=None, ge=1)
+    dense_score: FiniteFloat | None = None
+    sparse_score: FiniteFloat | None = None
+    rrf_score: FiniteFloat | None = None
+    pre_rerank_rank: StrictInt | None = Field(default=None, ge=1)
+    cross_encoder_score: FiniteFloat | None = None
 
 
 class PolicySearchResponse(BaseModel):
-    """Evidence only: answer generation is a later milestone."""
+    """Canonical evidence plus the exact corpus and branch snapshot provenance."""
 
     query: str
-    method: Literal["dense"] = "dense"
+    method: RetrievalMethod = "dense"
     snapshot: str
     embedding: EmbeddingSpec
     hits: tuple[PolicyHit, ...]
+    filters: PolicySearchFilters = Field(default_factory=PolicySearchFilters)
+    corpus_snapshot: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    dense_snapshot: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    sparse_snapshot: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    dense_embedding: EmbeddingSpec | None = None
+    sparse_embedding: SparseEmbeddingSpec | None = None
+    rrf_constant: int | None = Field(default=None, ge=1)
+    reranking: RerankingTrace | None = None
+    rewrite: RewriteTrace | None = None
+    retrieval_ms: FiniteFloat | None = Field(default=None, ge=0)
 
 
 def snapshot_fingerprint(chunks: tuple[PolicyChunk, ...], spec: EmbeddingSpec) -> str:
@@ -181,24 +214,39 @@ class DensePolicyIndex:
         self._verify_snapshot(collection, chunks, snapshot)
         vectors = self.embedder.encode([request.query])
         validate_vectors(vectors, 1, self.embedder.spec.dimension)
-        must = [models.FieldCondition(key=f"metadata.{key}", match=models.MatchValue(value=value))
-                for key in ("category", "document_id", "version")
-                if (value := getattr(request, key)) is not None]
         points = self.client.query_points(
             collection_name=collection, query=vectors[0], using="dense", limit=request.k,
-            query_filter=models.Filter(must=must) if must else None,
+            query_filter=policy_metadata_filter(
+                category=request.category, document_id=request.document_id,
+                version=request.version,
+            ),
             with_payload=True,
         ).points
         hits = []
-        for point in points:
+        for rank, point in enumerate(points, start=1):
             chunk = active.get(str(point.id))
             if chunk is None or point.payload != self._payload(chunk, snapshot):
                 raise ValueError("Retrieved passage differs from the active source snapshot")
-            hits.append(PolicyHit(score=point.score, chunk=chunk, citation=citation_for(chunk)))
+            hits.append(PolicyHit(
+                score=point.score, chunk=chunk, citation=citation_for(chunk),
+                rank=rank, dense_rank=rank, dense_score=point.score,
+            ))
         if (self._target() != collection
                 or snapshot_fingerprint(read_active_chunks(registry_path), self.embedder.spec)
                 != snapshot):
             raise ValueError("Active sources changed during retrieval; retry the question")
         self._verify_snapshot(collection, chunks, snapshot)
-        return PolicySearchResponse(query=request.query, snapshot=snapshot,
-                                    embedding=self.embedder.spec, hits=tuple(hits))
+        return PolicySearchResponse(
+            query=request.query,
+            snapshot=snapshot,
+            embedding=self.embedder.spec,
+            hits=tuple(hits),
+            filters=PolicySearchFilters(
+                category=request.category,
+                document_id=request.document_id,
+                version=request.version,
+            ),
+            corpus_snapshot=corpus_fingerprint(chunks),
+            dense_snapshot=snapshot,
+            dense_embedding=self.embedder.spec,
+        )

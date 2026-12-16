@@ -1,0 +1,789 @@
+{
+  "format_version": 1,
+  "dataset_id": "demoshop-retrieval-r09-v1",
+  "answers": [
+    {
+      "question_id": "q-001",
+      "answer": "A change-of-mind return may be requested within 14 calendar days after delivery. Delivery is day zero, and a request on day 14 is still within the window.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-002",
+      "answer": "Non. L’exclusion du retour de convenance ne supprime pas l’évaluation d’un défaut. La fenêtre de signalement d’un défaut est de 90 jours calendaires après la livraison, le jour de livraison étant le jour zéro.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "9ca18065-75d2-5907-8d1b-dee134daa9f1",
+        "5c70d11f-6bd8-5cae-b4eb-da6981473d62"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-003",
+      "answer": "The parcel must be handed to the carrier within 7 calendar days after authorization, with the authorization date as day zero. DemoShop supplies the return label.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "d69960c3-030c-52fc-8bfe-dc40cc9ed91e"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-004",
+      "answer": "Le signalement sous 48 heures est recommandé, mais ne réduit pas le délai de 14 jours pour demander un retour. Pour un article incorrect ou endommagé confirmé, DemoShop paie le transport retour.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "f21c5471-57bb-5ed2-978d-6f3948be1169",
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-005",
+      "answer": "L’article doit être inutilisé, avec ses accessoires et son emballage d’origine. Les articles d’hygiène scellés ouverts et les articles personnalisés sont exclus du retour de convenance.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "9ca18065-75d2-5907-8d1b-dee134daa9f1"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-006",
+      "answer": "The policy corpus contains no order-specific authorization record, so it cannot provide an authorization number for this order.",
+      "answerability": "unanswerable",
+      "source_passage_ids": [],
+      "source_document_versions": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-007",
+      "answer": "La demande doit inclure l’identifiant de commande et les articles concernés.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-008",
+      "answer": "DemoShop completes inspection within 5 business days after the return arrives at the warehouse, counting arrival day as day zero, and communicates approval or the reason for rejection.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "fc939bba-0591-5e63-9fae-064933efa33b"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-009",
+      "answer": "Les frais de livraison initiaux ne sont pas remboursés pour un retour de convenance. Le coût communiqué de l’étiquette retour est déduit du remboursement de l’article ; le client paie ce coût.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea",
+        "d69960c3-030c-52fc-8bfe-dc40cc9ed91e"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-010",
+      "answer": "No. Inspection takes up to 5 business days after warehouse arrival; refund initiation takes up to 5 business days after approval; the provider may then take 3 to 10 business days to display the funds.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "fc939bba-0591-5e63-9fae-064933efa33b",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-011",
+      "answer": "Non. Un colis confirmé perdu suit la procédure DEL-03 et ne nécessite pas d’inspection de retour. Le client peut choisir un remplacement sous réserve de stock ou le remboursement des articles payés et des frais de livraison initiaux.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "e4988dbb-bcff-5e5f-909f-52b92b565a92",
+        "9b7294bc-a5db-5448-af92-b4ca12488c36"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-012",
+      "answer": "The refund covers the amount actually paid for each accepted returned item after discounts.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-013",
+      "answer": "The corpus contains refund rules but no order-specific processing record, so the current refund status cannot be determined.",
+      "answerability": "unanswerable",
+      "source_passage_ids": [],
+      "source_document_versions": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-014",
+      "answer": "The policy does not specify an allocation method for a mixed parcel; it requires support review rather than an invented formula.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-015",
+      "answer": "DemoShop provides a tracking reference after dispatch. The customer should check the delivery address before payment and inspect the parcel on receipt.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "6234f114-51fe-5a42-ab85-20e19a71dad8"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-016",
+      "answer": "Il faut contacter le support si l’estimation affichée au paiement est dépassée ou si le suivi n’a pas changé pendant 3 jours ouvrés. Le premier retard ne déclenche pas automatiquement un remboursement.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "7ef5f1e6-2727-5803-9d55-7e12929c5bb6"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-017",
+      "answer": "Support aims to communicate an investigation outcome within 10 business days after opening it. If the shipment is confirmed lost, the customer may choose a replacement subject to stock or a refund of paid items and original outbound shipping.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "9b7294bc-a5db-5448-af92-b4ca12488c36"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-018",
+      "answer": "Le remboursement est approuvé lorsque la perte et le choix du remboursement sont confirmés. DemoShop l’initie sous 5 jours ouvrés après approbation ; le prestataire peut ensuite prendre 3 à 10 jours ouvrés pour afficher les fonds.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "9b7294bc-a5db-5448-af92-b4ca12488c36",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-019",
+      "answer": "The policy corpus has no customer-specific order or address records, so the delivery address for this order cannot be determined.",
+      "answerability": "unanswerable",
+      "source_passage_ids": [],
+      "source_document_versions": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-020",
+      "answer": "Le nombre de tentatives dépend du transporteur et n’est pas précisé dans cette base documentaire.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "7ef5f1e6-2727-5803-9d55-7e12929c5bb6"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-021",
+      "answer": "Non. Un statut « livré » ne suffit pas à prouver la réception d’un colis contesté ; le support doit enquêter.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "6234f114-51fe-5a42-ab85-20e19a71dad8"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-022",
+      "answer": "In this demonstration, DemoShop ships to supported addresses in Brazil. Orders are prepared within 2 business days after confirmed payment.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "5fadafc4-6371-5e80-a6e6-1d5c21ec668a"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-023",
+      "answer": "Le transit standard est estimé entre 3 et 7 jours ouvrés et l’express entre 1 et 3 jours ouvrés après expédition. La préparation est distincte ; ces délais sont des estimations.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "e9a4ebc9-7ec5-52f4-b1ef-cae4b8c1e8de"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-024",
+      "answer": "Standard shipping costs BRL 19.90 below a BRL 300.00 merchandise subtotal and is free at or above that threshold. Express costs BRL 39.90 regardless of the threshold.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "dd8ffab8-d3a9-5dc8-a605-d7fe1a99b701"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-025",
+      "answer": "La préparation commence après confirmation du paiement, pas à la création de la commande. Un paiement boleto peut prendre jusqu’à 2 jours ouvrés après le paiement pour être confirmé.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "5fadafc4-6371-5e80-a6e6-1d5c21ec668a",
+        "fc4590d6-9912-5ad6-b73b-b4848872e6df"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-026",
+      "answer": "The subtotal is measured after item discounts and before shipping charges.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "dd8ffab8-d3a9-5dc8-a605-d7fe1a99b701"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-027",
+      "answer": "Non. Les tarifs et fenêtres de DemoShop sont fictifs et ne décrivent pas les opérations historiques d’Olist. Une moyenne achat-livraison ne suffit pas à vérifier une estimation de transit qui commence après expédition ; préparation et transit sont distincts.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "493597da-7580-58cc-aa16-b74496779fb6",
+        "e9a4ebc9-7ec5-52f4-b1ef-cae4b8c1e8de"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-028",
+      "answer": "The policy corpus contains no order-specific tracking or guaranteed arrival date, so the exact delivery date cannot be determined.",
+      "answerability": "unanswerable",
+      "source_passage_ids": [],
+      "source_document_versions": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-029",
+      "answer": "The scenario specifies credit card, Pix, and boleto, with prices in Brazilian reais (BRL).",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "c4c829db-148e-59e6-8f2a-ec8bcb1b5424"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-030",
+      "answer": "Les achats par carte de crédit peuvent être répartis en au plus 3 versements sans intérêts, chacun d’au moins 30 BRL. Pix et boleto sont des paiements uniques.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "8b8a3947-ec11-52ef-8864-f579ef4c41fb"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-031",
+      "answer": "A boleto may take up to 2 business days after payment to be confirmed, with payment day as day zero. Preparation begins only after confirmed payment.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "fc4590d6-9912-5ad6-b73b-b4848872e6df",
+        "5fadafc4-6371-5e80-a6e6-1d5c21ec668a"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-shipping",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-032",
+      "answer": "The corpus explains general Pix confirmation rules but has no provider notice or order-specific payment record for this order.",
+      "answerability": "unanswerable",
+      "source_passage_ids": [],
+      "source_document_versions": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-033",
+      "answer": "Confirmation depends on the provider's authorization notice. An authorization failure is not confirmation.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "fc4590d6-9912-5ad6-b73b-b4848872e6df"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-034",
+      "answer": "Le remboursement est envoyé vers le moyen de paiement d’origine. Il ne faut jamais transmettre au support le code de sécurité de la carte, un mot de passe ou un code d’authentification à usage unique.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "e991101e-b8be-5edb-b6fc-afaeb37f2487",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-payments",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-035",
+      "answer": "Support verifies whether dispatch has occurred. A request alone is not acceptance; cancellation is accepted only if the order has not been dispatched when support processes it.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "b46f821c-74a3-521f-8290-fd513b3fe2f0"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-036",
+      "answer": "DemoShop rembourse les articles payés et les frais de livraison initiaux. Aucun retour ni inspection n’est nécessaire ; l’acceptation constitue l’approbation du remboursement.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "5283a763-e486-5ef6-9981-72d02477ce5b"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-037",
+      "answer": "The pre-dispatch cancellation procedure no longer applies after dispatch. Contact support and, after delivery, use the return procedure if eligible; a return request is allowed within 14 calendar days and requires authorization before shipment.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "ca8270fa-de61-59a8-bcb6-38eafbf31d5d",
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+        "d69960c3-030c-52fc-8bfe-dc40cc9ed91e"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-038",
+      "answer": "Non. L’assistant peut expliquer les règles, mais ne doit pas prétendre avoir annulé la commande ou lancé un remboursement sans outil opérationnel vérifié.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "f6f6fb0f-e519-5e76-901f-fa064829b5b7"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-039",
+      "answer": "No. An unpaid order cancellation creates no refund because no payment has been received.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "5283a763-e486-5ef6-9981-72d02477ce5b"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-040",
+      "answer": "The corpus describes cancellation rules but contains no order status or cancellation record for this order.",
+      "answerability": "unanswerable",
+      "source_passage_ids": [],
+      "source_document_versions": [],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-041",
+      "answer": "Support operates Monday–Friday, 09:00–18:00 in America/Sao_Paulo and aims to send a first response within 2 business days. This is not a promise to resolve the issue within that time.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "77a582cd-39d7-5c4a-84f4-67756b9e86dd"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-042",
+      "answer": "Inclure l’identifiant de commande, les articles concernés et une description du problème ; des photos aident pour un article abîmé ou incorrect. Ne pas envoyer de données complètes de paiement ni de codes d’authentification.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "dfbc8af4-4a09-542d-9164-7544a18fe34d"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-043",
+      "answer": "Le support oriente un retour vers RET-01, une demande d’annulation vers CAN-01 et un colis manquant vers DEL-03.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "8d2e9401-a262-500b-8d8d-bdd9c8cd906e",
+        "3068bc5a-1def-5e45-9bc2-a8a417b23d9b",
+        "b46f821c-74a3-521f-8290-fd513b3fe2f0",
+        "9b7294bc-a5db-5448-af92-b4ca12488c36"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-cancellation",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-044",
+      "answer": "Non. Le corpus ne définit pas d’adresse e-mail, de numéro de téléphone ni de portail de support actif.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "dfbc8af4-4a09-542d-9164-7544a18fe34d"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-045",
+      "answer": "It should say the rule is unspecified and direct the customer to support review rather than inventing an answer. DemoShop rules must be identified as fictional and cited.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "2f925ca4-14e7-56f0-a9e8-32d2f8bbfe88"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-support",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-046",
+      "answer": "The defect-reporting window is 90 calendar days after delivery; delivery day is day zero, so a report on day 90 is within the window.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "5c70d11f-6bd8-5cae-b4eb-da6981473d62"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-047",
+      "answer": "Décrire le défaut, fournir l’identifiant de commande et joindre des photos si possible. L’exclusion d’un article d’hygiène scellé ou personnalisé du retour de convenance n’exclut pas automatiquement l’évaluation d’un défaut réel.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "c7baa766-71e6-5eb0-808c-4012a6c81682",
+        "9ca18065-75d2-5907-8d1b-dee134daa9f1"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-returns",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-048",
+      "answer": "DemoShop proposes repair or replacement subject to feasibility and stock. If neither is available, a refund follows REF-02 and REF-03. The policy does not specify a repair-completion deadline.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "a8d687d5-3fd8-52b6-b544-00b9b9727f72",
+        "f91d89ab-bcfa-587d-8c84-5ba40dc28872",
+        "8d15ed86-a63e-503f-8f35-c39e98eb10ea"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-refunds",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-049",
+      "answer": "Non. Ces règles fictives ne déterminent pas les droits légaux applicables à une juridiction.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "9129d656-b975-57cb-8618-600309bd66ca"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "question_id": "q-050",
+      "answer": "No. The knowledge base does not provide live stock availability; a replacement is subject to stock and feasibility, which must be checked operationally.",
+      "answerability": "answerable",
+      "source_passage_ids": [
+        "5389682c-e5ee-50c5-815b-721e28e73842",
+        "a8d687d5-3fd8-52b6-b544-00b9b9727f72"
+      ],
+      "source_document_versions": [
+        {
+          "document_id": "policy-delivery",
+          "version": "1.0.0"
+        },
+        {
+          "document_id": "policy-warranty",
+          "version": "1.0.0"
+        }
+      ],
+      "human_review_status": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}

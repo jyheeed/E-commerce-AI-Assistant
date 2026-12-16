@@ -2,11 +2,20 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    FiniteFloat,
+    field_validator,
+    model_validator,
+)
 
 from ecommerce_assistant.embeddings.dense import EmbeddingSpec
+from ecommerce_assistant.embeddings.sparse import SparseEmbeddingSpec
 from ecommerce_assistant.ingestion.chunking import PolicyChunk
-from ecommerce_assistant.retrieval.dense import citation_for
+from ecommerce_assistant.retrieval.dense import RetrievalMethod, citation_for
+from ecommerce_assistant.retrieval.traces import RerankingTrace, RewriteTrace
 
 AnswerStatus = Literal["answered", "insufficient_context", "error"]
 ErrorCode = Literal["generation_unavailable", "generation_failed", "invalid_output"]
@@ -118,6 +127,22 @@ class ValidatedCitation(BaseModel):
         return self
 
 
+class RetrievalTrace(BaseModel):
+    """Method-specific rank and score provenance retained with a generated answer."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    passage_id: str = Field(min_length=1)
+    rank: int = Field(ge=1)
+    dense_rank: int | None = Field(default=None, ge=1)
+    sparse_rank: int | None = Field(default=None, ge=1)
+    dense_score: FiniteFloat | None = None
+    sparse_score: FiniteFloat | None = None
+    rrf_score: FiniteFloat | None = None
+    pre_rerank_rank: int | None = Field(default=None, ge=1)
+    cross_encoder_score: FiniteFloat | None = None
+
+
 class StructuredAnswer(_AnswerState):
     """Assembler output tied to one query, snapshot and embedding specification."""
 
@@ -127,6 +152,16 @@ class StructuredAnswer(_AnswerState):
     retrieved_chunk_ids: tuple[str, ...]
     citations: tuple[ValidatedCitation, ...] = ()
     generation: GenerationMetadata | None = None
+    retrieval_method: RetrievalMethod = "dense"
+    corpus_snapshot: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    dense_snapshot: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    sparse_snapshot: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    dense_embedding: EmbeddingSpec | None = None
+    sparse_embedding: SparseEmbeddingSpec | None = None
+    rrf_constant: int | None = Field(default=None, ge=1)
+    retrieval_trace: tuple[RetrievalTrace, ...] = ()
+    reranking: RerankingTrace | None = None
+    rewrite: RewriteTrace | None = None
 
     @model_validator(mode="after")
     def validate_state(self) -> "StructuredAnswer":
@@ -138,4 +173,30 @@ class StructuredAnswer(_AnswerState):
             if (citation.number != number or citation.snapshot != self.snapshot
                     or citation.chunk.metadata.chunk_id not in self.retrieved_chunk_ids):
                 raise ValueError("Citation is inconsistent with the answer context")
+        trace_ids = [trace.passage_id for trace in self.retrieval_trace]
+        if (
+            len(trace_ids) != len(set(trace_ids))
+            or any(trace_id not in self.retrieved_chunk_ids for trace_id in trace_ids)
+            or tuple(trace.rank for trace in self.retrieval_trace)
+            != tuple(range(1, len(self.retrieval_trace) + 1))
+        ):
+            raise ValueError("Retrieval trace is inconsistent with the answer context")
+        if self.retrieval_method in {"hybrid", "hybrid_reranked"} and (
+            self.dense_snapshot is None
+            or self.sparse_snapshot is None
+            or self.dense_embedding is None
+            or self.sparse_embedding is None
+            or self.rrf_constant is None
+            or any(trace.rrf_score is None for trace in self.retrieval_trace)
+        ):
+            raise ValueError("Hybrid answers require both branch snapshots and RRF traces")
+        if self.retrieval_method == "hybrid_reranked" and (
+            self.reranking is None
+            or any(t.pre_rerank_rank is None or t.cross_encoder_score is None
+                   for t in self.retrieval_trace)
+        ):
+            raise ValueError("Reranked answers require model provenance and score traces")
+        if self.rewrite is not None and self.rewrite.original_query != self.query:
+            raise ValueError("Rewrite trace must retain the original answer question")
+
         return self
