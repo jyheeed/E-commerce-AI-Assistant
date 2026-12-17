@@ -44,7 +44,8 @@ class QueryRewriter:
 
                 self._chat = ChatGroq(
                     api_key=self.settings.groq_api_key, model=self.settings.groq_model,
-                    temperature=0, max_tokens=256, timeout=self.settings.rewrite_timeout_seconds,
+                    temperature=0, max_tokens=512,
+                    reasoning_effort="low", timeout=self.settings.rewrite_timeout_seconds,
                     max_retries=0,
                 )
             prompt = ChatPromptTemplate.from_messages([
