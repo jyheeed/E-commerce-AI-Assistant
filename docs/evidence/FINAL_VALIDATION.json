@@ -1,0 +1,192 @@
+{
+  "recorded_date": "2026-12-17",
+  "scope": "local_demonstration_not_scientific_benchmark",
+  "release": {
+    "scope": "local_release_validation_not_scientific_benchmark",
+    "checks": {
+      "pytest": {
+        "passed": true,
+        "tests": 378,
+        "seconds": 45.88
+      },
+      "ruff": {
+        "passed": true
+      },
+      "pip_check": {
+        "passed": true
+      },
+      "diff_check": {
+        "passed": true
+      }
+    },
+    "sqlite_integrity": "ok",
+    "foreign_key_violations": 0,
+    "independent_csv_matches": {
+      "payments_by_type": true,
+      "orders_by_status": true,
+      "item_totals": true,
+      "orders_by_year": true,
+      "top_categories": true,
+      "delivery_summary": true
+    },
+    "database_unchanged": true,
+    "r09": {
+      "questions": 50,
+      "qrels": 63,
+      "unanswerable_questions": 6,
+      "questions_pending_human_review": 50,
+      "qrels_pending_human_review": 63,
+      "answers_pending_human_review": 50,
+      "active_passages_checked": 32,
+      "by_category": {
+        "cancellation": 6,
+        "delivery": 7,
+        "payments": 6,
+        "refunds": 7,
+        "returns": 7,
+        "shipping": 7,
+        "support": 5,
+        "warranty": 5
+      },
+      "by_language": {
+        "en": 25,
+        "fr": 25
+      },
+      "by_split": {
+        "development": 30,
+        "test": 20
+      }
+    },
+    "streamlit_http_health": 200,
+    "authorized_api_budget": {
+      "authorized": 20,
+      "used": 20
+    },
+    "mcp": {
+      "transport": "real_mcp_stdio",
+      "schema_tables": 9,
+      "groq_forwarded": false,
+      "orders": 99441,
+      "retrieval": {
+        "dense": {
+          "passages": 3,
+          "corpus": "10c48a9de8b81fc355fa5554b54f0897c94ca6d2d9aa6097f9d2fa00db8a7e62"
+        },
+        "sparse": {
+          "passages": 3,
+          "corpus": "10c48a9de8b81fc355fa5554b54f0897c94ca6d2d9aa6097f9d2fa00db8a7e62"
+        },
+        "hybrid": {
+          "passages": 3,
+          "corpus": "10c48a9de8b81fc355fa5554b54f0897c94ca6d2d9aa6097f9d2fa00db8a7e62"
+        },
+        "hybrid_reranked": {
+          "passages": 3,
+          "corpus": "10c48a9de8b81fc355fa5554b54f0897c94ca6d2d9aa6097f9d2fa00db8a7e62"
+        }
+      }
+    }
+  },
+  "live_final": [
+    {
+      "route": "ANALYTICS",
+      "status": "answered",
+      "mode": "live",
+      "elapsed_ms": 29804.42599998787,
+      "tools": [
+        {
+          "name": "explain_schema",
+          "status": "ok"
+        },
+        {
+          "name": "run_sql",
+          "status": "ok",
+          "rows": 5,
+          "elapsed_ms": 3171.9999999913853
+        }
+      ],
+      "sql_columns": [
+        "product_category_name",
+        "order_count"
+      ],
+      "sql_rows": [
+        [
+          "beleza_saude",
+          5402
+        ],
+        [
+          "cama_mesa_banho",
+          4909
+        ],
+        [
+          "esporte_lazer",
+          4058
+        ],
+        [
+          "informatica_acessorios",
+          4053
+        ],
+        [
+          "relogios_presentes",
+          3493
+        ]
+      ],
+      "citations": 0,
+      "synthetic_notice": null
+    },
+    {
+      "route": "HYBRID",
+      "status": "answered",
+      "mode": "live",
+      "elapsed_ms": 47094.23329999845,
+      "tools": [
+        {
+          "name": "explain_schema",
+          "status": "ok"
+        },
+        {
+          "name": "run_sql",
+          "status": "ok",
+          "rows": 1,
+          "elapsed_ms": 46.999999991385266
+        },
+        {
+          "name": "search_policies",
+          "status": "ok",
+          "method": "hybrid_reranked",
+          "passages": 4
+        }
+      ],
+      "sql_columns": [
+        "late_orders"
+      ],
+      "sql_rows": [
+        [
+          7827
+        ]
+      ],
+      "citations": 1,
+      "synthetic_notice": "Scénario de démonstration : données historiques Olist et politiques fictives DemoShop ; ces règles ne sont pas présentées comme applicables aux transactions Olist."
+    }
+  ],
+  "limitations": [
+    "Human annotations pending",
+    "Docker/Qdrant Server unavailable",
+    "Native browser visual check blocked",
+    "20/20 authorized Groq calls consumed"
+  ],
+  "original_local_proof_sha256": {
+    "release_check.json": "3293de5d777a96cb4cad770e6b9caeac9d78d5b3ae121a8b7d5bcce0756ed48a",
+    "final_live_check.json": "f29f346cf997df64dbdfaabe4352ed4a8b62eb2d241e583d669c61a9d9bcbfea",
+    "live_agent_check.json": "bdbdc4c430dfdd5d4a35d855f93c3fbd80e07f94cdecac932f95ed26204de2aa",
+    "model_check.json": "111f1a6eff893994d487d302a7dc6294d3e9eb58db68d6cdcfb652fe2ae4e897",
+    "mcp_check.json": "86dcd299a66e040dc2dde70bf4cc402334db56e19e6b3481a8b92b3f695ca6ab"
+  },
+  "note": "Checks measured before final documentation commit; source tree validation is repeated at delivery. Initial failed live attempts are retained in ignored local diagnostics, not counted as successful benchmarks.",
+  "delivery_artifacts": {
+    "candidate_files_scanned": 172,
+    "secret_violations": [],
+    "broken_delivery_links": [],
+    "slides": 14
+  }
+}

@@ -1049,3 +1049,23 @@ Matrice, conventions, fichiers et commandes : [RETRIEVAL_BENCHMARK.md](RETRIEVAL
 
 Aucun staging, commit ou push. Plan de commits complété par R11d.
 Arrêt après R11d ; R06 — SQL sécurisé/Text-to-SQL proposé, pas commencé.
+
+## Mission finale — livraison locale du 17 décembre 2026
+
+La mission finale remplace l’ancienne limitation aux phases 0–3 et autorise les phases restantes ainsi que des commits locaux vérifiés, sans push. Les éléments historiques ci-dessus décrivent leurs dates respectives ; l’état courant est dans [FINAL_DELIVERY.md](FINAL_DELIVERY.md).
+
+R06 : dictionnaire métier, SQLGlot, validation de scopes/tables/colonnes/fonctions, SQLite lecture seule/query_only/authorizer/limites, Text-to-SQL LangChain/Groq et réparation unique. Six analyses concordent avec les CSV indépendants ; intégrité ok, zéro violation FK, base inchangée.
+
+R07 : SDK MCP officiel serveur/client stdio, trois outils typés, découverte, timeout et fermeture, environnement enfant sans clé Groq. Validation réelle : neuf tables, 99 441 commandes ; Dense/Sparse/Hybrid/Hybrid_reranked retournent chacun trois passages du même corpus logique.
+
+R08 : StateGraph typé et compilé, quatre routes, historique et outils bornés, vérification et synthèse avec pipeline de citations canonique. Mode sans API explicitement extractif/catalogue. Interface Streamlit de cinq pages et graphiques Plotly, SQL via MCP. AppTest couvre cinq pages et l’historique ; le serveur réel répond HTTP 200. Le navigateur automatisé a échoué au démarrage dans l’environnement : aucune vérification visuelle ni capture inventée.
+
+Modèles existants téléchargés avec autorisation ; dense 384 dimensions, BM25 FastEmbed et CrossEncoder épinglé ont exécuté une inférence réelle. Docker reste inaccessible ; alternative explicitement étiquetée Qdrant local persistant, collections et alias séparés, anciennes collections conservées. Aucun volume supprimé. Ce contrôle ne valide pas Qdrant Server.
+
+Autorisation API finale : plafond de 20 appels Groq. Compteur persistant : **20 utilisés, erreurs comprises**, aucun appel ultérieur. Scénarios finaux DOCUMENTARY, ANALYTICS et HYBRID répondus ; hors périmètre et SQL dangereux clarifiés/refusés. Rewriting réellement appelé, résultat inchangé. Les erreurs initiales ont entraîné des corrections de budget de sortie, de normalisation SQL date et de contexte hybride ; elles restent dans les diagnostics locaux. Aucun taux de réussite scientifique tiré de ces probes.
+
+Évaluation : runners retrieval/génération/agent, mode développement/test avec gel, métriques lexicales et factuelles distinctes, exports, juge par affirmation, formulaire humain et accord/kappa hors ligne. Deux fiches R09 vierges exportées ; aucune approbation humaine réelle appliquée. **50 questions / 63 qrels / 50 réponses PENDING**, plus 20 cas agent candidats. Aucun benchmark scientifique ni graphique de qualité publié.
+
+Dernier contrôle complet : **378 tests réussis en 45,88 s**, Ruff, pip check, git diff --check et check_environment valides. Les tests hors ligne ne téléchargent pas de modèle et n’appellent pas Groq. Relevé expurgé et versions installées dans docs/evidence. Rapport 23 sections, guide, matrice, démonstration et présentation HTML autonome 14 diapositives livrés ; pas de moteur natif de présentation disponible, pas de PPTX revendiqué.
+
+Les campagnes scientifiques, revue humaine, accord avec le juge et vérification visuelle restent ouverts. Les opérations indépendantes sont terminées ; toute nouvelle campagne API exige une nouvelle autorisation. Le push reste non autorisé. Voir le checkpoint pour les commits réellement créés.

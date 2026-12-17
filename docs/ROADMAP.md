@@ -1,3 +1,5 @@
+> **État courant — 17 décembre 2026 :** la mission finale a autorisé et livré SQL sécurisé, MCP stdio réel, LangGraph et Streamlit. 378 tests passent ; les modèles et le backend Qdrant local persistant sont vérifiés en réel, Qdrant Server ne l’est pas. Les benchmarks restent ouverts faute de revue humaine et de nouveau budget API (20/20 consommés). Voir [le bilan de livraison](FINAL_DELIVERY.md) et [le guide](REPRODUCTION.md). Le texte antérieur ci-dessous constitue l’historique des décisions et du plan.
+
 # Roadmap de reprise — état après R11d
 
 Cette roadmap complète [PROJECT_PLAN.md](PROJECT_PLAN.md), sans renuméroter ses

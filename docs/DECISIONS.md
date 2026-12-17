@@ -415,3 +415,27 @@ development validé humainement avant tout client/API/modèle.
 La phase 4 est clôturée techniquement hors ligne après R11d, sans validation
 scientifique fictive. Docker/Qdrant, caches BM25/CrossEncoder et revue R09 restent
 bloquants au benchmark réel. Proposer R06 sans le commencer automatiquement.
+
+## D-final-01 — Réutiliser les services et un transport MCP réel
+
+Le graphe appelle exclusivement les trois outils via le SDK officiel stdio. Les services SQL et retrieval restent modulaires ; aucune API FastAPI supplémentaire. La génération reste dans le parent, et le serveur reçoit un environnement minimal sans clé Groq. Les citations utilisent toujours l’assemblage canonique.
+
+## D-final-02 — Qdrant local persistant comme démonstration explicite
+
+Le moteur Docker ne répondant pas, le client accepte un chemin local explicite. Cette option est affichée dans l’interface et les preuves ; elle ne valide pas Qdrant Server. Les snapshots, alias et révisions sont vérifiés sans suppression des anciennes collections. Ne pas utiliser ce dossier comme serveur concurrent.
+
+## D-final-03 — Deux modes de démonstration clairement nommés
+
+Le mode sans API utilise routage/catalogue déterministes et extraits documentaires, avec de vrais outils MCP. Le mode live utilise LangChain/Groq. Les probes réels ont consommé le plafond autorisé de 20 appels ; l’interface reste sans API par défaut. Aucun nouveau budget n’est implicitement autorisé par un script.
+
+## D-final-04 — Refuser la clôture scientifique sans annotations humaines
+
+R09 et les 20 cas agent restent candidats. Les deux membres doivent approuver les références, puis exécuter développement et test gelé. Validité des citations, similarité lexicale, jugement factuel et accord humain restent des mesures séparées. Aucun score ou graphique issu des fixtures n’est présenté comme résultat du projet.
+
+## D-final-05 — Supports autonomes et limites de vérification
+
+Le moteur de présentation natif et le navigateur automatisé étaient indisponibles. Un deck HTML de 14 diapositives, éditable et imprimable, est livré avec les notes et le scénario sans API. La syntaxe JavaScript et la structure sont vérifiées ; une revue visuelle manuelle reste obligatoire. Aucun PPTX ni capture n’est inventé.
+
+## D-final-06 — Historique local honnête
+
+Le travail préexistant interdépendant est conservé dans un commit de consolidation, sans fabriquer de dates ni rejouer artificiellement les anciens jalons. Les nouveaux modules séparables sont committés par périmètre après contrôles. Aucun historique publié n’est réécrit et aucun push n’est effectué.

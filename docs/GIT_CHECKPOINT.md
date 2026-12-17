@@ -1,3 +1,27 @@
+# Checkpoint de livraison locale — 17 décembre 2026
+
+La mission finale autorise les commits locaux après vérification ; aucun push n’est effectué. Le travail historique publié est préservé. Le relevé ci-dessous correspond à des commits réellement créés, sans antidatage.
+
+| Commit local | Périmètre | Fichiers principaux |
+|---|---|---|
+| `666daa9` | Consolidation honnête audit/R10/R09/R11a–d interdépendants | 65 fichiers de retrieval, évaluation, tests et documentation préexistants |
+| `f422f19` | R06 SQL sécurisé et Text-to-SQL | `data/business.py`, `data/sql.py`, `data/text_to_sql.py`, `test_secure_sql.py`, `SQL_SECURITY.md`, extras pyproject communs |
+| `90fdf94` | R07 protocole MCP réel | client/contrats/serveur MCP, services/config, préparation modèles/index, `verify_mcp.py`, tests et guide |
+| `7b41fc7` | R08 LangGraph et scénarios à budget borné | `agents/`, réécriture, `verify_live_agent.py`, tests et guide |
+| `d442c0c` | Cinq pages Streamlit et installation | `app.py`, `ui/`, scripts PowerShell, requirements-app, CI et AppTest |
+| `f7bbaeb` | Évaluation et revue humaine | runners génération/agent/retrieval, métriques, formulaires vierges, 20 cas candidats, tests |
+| Commit de documentation finale | Rapport, support et preuves | README, plans/décisions/progression, bilan, reproduction, démonstration, rapport 23 sections, deck HTML 14 slides, relevés et vérification de livraison |
+
+Le hash du commit de documentation finale se consulte avec `git log -1 --oneline` après création ; il n’est pas auto-inséré dans son propre contenu. Pour les listes exactes : `git show --stat COMMIT` ou `git show --format= --name-only COMMIT`. L’installation des extras partagés SQL/agent/ui est déclarée dans le commit SQL ; les modules correspondants arrivent dans leurs commits suivants.
+
+Validation du workspace intégré avant commits : **378 tests en 45,88 s**, Ruff, pip check et diff check passent. Les commits intermédiaires ne sont pas présentés comme ayant chacun exécuté toute la suite indépendamment. Les données réelles ont été contrôlées séparément ; les benchmarks scientifiques restent non exécutés.
+
+Un scan des 172 fichiers candidats n’a pas détecté la clé Groq courante ni les motifs de clé privée contrôlés. Ce scan ne constitue pas une garantie universelle. `.env`, CSV bruts, SQLite, caches, collections locales et résultats locaux restent exclus. Aucun secret n’est ajouté ; les fiches humaines sont livrées avec décisions vides.
+
+L’état courant prime sur les anciennes mentions « aucun commit », « R06 à autoriser » ou « modèles absents » dans les rapports historiques. Les dernières limites sont dans [FINAL_DELIVERY.md](FINAL_DELIVERY.md).
+
+---
+
 # Checkpoint Git phase 3 — publié le 15 décembre 2026
 
 Le checkpoint proposé dans le rapport historique ci-dessous a été réalisé et

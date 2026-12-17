@@ -1,0 +1,174 @@
+[
+  {
+    "eyebrow": "Soutenance • AI Engineering",
+    "title": "Des données aux réponses vérifiables.",
+    "subtitle": "E-commerce Data & Policy Assistant",
+    "kind": "cover",
+    "items": [
+      "Jihed Zouaghi · Eya Gharam",
+      "Olist historique + DemoShop fictif",
+      "Livraison technique locale · 17 décembre 2026"
+    ],
+    "note": "Annoncer la distinction entre livraison applicative et clôture scientifique. Les benchmarks restent à exécuter après revue humaine."
+  },
+  {
+    "eyebrow": "01 / Problématique",
+    "title": "Un chiffre ne suffit pas. Une règle non plus.",
+    "subtitle": "Réunir analyse et documents avec une preuve consultable.",
+    "kind": "split",
+    "items": [
+      "Données structurées : combien de commandes ont été livrées en retard ?",
+      "Documents : que prévoit une politique de livraison ?",
+      "Réponse hybride : deux sources distinctes, avec un avis de démonstration."
+    ],
+    "note": "Ne jamais présenter DemoShop comme la politique historique Olist."
+  },
+  {
+    "eyebrow": "02 / Objectifs",
+    "title": "Choisir l’outil. Vérifier la preuve.",
+    "subtitle": "Quatre routes, un même point d’entrée.",
+    "kind": "routes",
+    "items": [
+      "DOCUMENTARY → passages et citations",
+      "ANALYTICS → SQL et tableaux",
+      "HYBRID → SQL + documents",
+      "OUT_OF_SCOPE → clarification"
+    ],
+    "note": "Le système distingue erreurs techniques, abstentions et réponses. Le catalogue sans API est explicitement identifié."
+  },
+  {
+    "eyebrow": "03 / Sources",
+    "title": "Deux sources, deux statuts.",
+    "subtitle": "Historique commercial et politiques de démonstration.",
+    "kind": "stats",
+    "items": [
+      "99 441|commandes Olist vérifiées",
+      "8|politiques DemoShop fictives",
+      "32|passages actifs versionnés"
+    ],
+    "note": "Neuf CSV et neuf tables. Éviter les doubles comptages de jointure ; les montants *_cents sont des centavos BRL."
+  },
+  {
+    "eyebrow": "04 / Architecture",
+    "title": "Une chaîne de preuves explicite.",
+    "subtitle": "Interface → orchestration → outils → validation.",
+    "kind": "architecture",
+    "items": [
+      "Streamlit|LangGraph|Client MCP|Serveur MCP",
+      "SQLite : lecture seule • Qdrant : snapshots dense et sparse",
+      "LangChain / Groq dans le parent → assemblage canonique"
+    ],
+    "note": "Le transport stdio et les appels MCP sont réels. La clé Groq n’est pas transmise au serveur."
+  },
+  {
+    "eyebrow": "05 / Pipeline RAG",
+    "title": "Citer un passage identifiable.",
+    "subtitle": "La source est reconstruite depuis le registre, pas inventée par le modèle.",
+    "kind": "steps",
+    "items": [
+      "Ingestion MD / TXT / PDF → découpage LangChain",
+      "Registre séparé → versions, UUID, source, section",
+      "Retrieval → génération structurée → validation canonique"
+    ],
+    "note": "Un UUID valide ne prouve pas que toutes les affirmations sont soutenues. Cette distinction est évaluée séparément."
+  },
+  {
+    "eyebrow": "06 / Recherche avancée",
+    "title": "Du sens, des termes, puis une relecture.",
+    "subtitle": "Quatre modes et une réécriture conservative optionnelle.",
+    "kind": "steps",
+    "items": [
+      "Dense 384 dimensions + BM25 FastEmbed",
+      "Hybrid RRF : fusion des rangs, constante 60",
+      "CrossEncoder : couples question / passage, logits non calibrés"
+    ],
+    "note": "La réécriture réelle a laissé la question inchangée. Aucun gain de pertinence n’est mesuré. Les modèles configurés en anglais ont une limite FR/EN à évaluer."
+  },
+  {
+    "eyebrow": "07 / Text-to-SQL",
+    "title": "Le modèle propose. SQLite impose.",
+    "subtitle": "Des protections indépendantes, au-delà d’une liste de mots interdits.",
+    "kind": "split",
+    "items": [
+      "SQLGlot : requête unique, tables, colonnes, fonctions et scopes",
+      "SQLite : lecture seule, query_only, authorizer, extensions désactivées",
+      "Ressources : lignes, instructions VM, timeout • une réparation bornée"
+    ],
+    "note": "Six analyses SQL concordent avec les calculs indépendants CSV. Une erreur de sécurité n’est pas réparée automatiquement."
+  },
+  {
+    "eyebrow": "08 / MCP",
+    "title": "Trois outils. Un protocole réel.",
+    "subtitle": "SDK officiel, initialisation, découverte, appels et fermeture.",
+    "kind": "routes",
+    "items": [
+      "explain_schema → dictionnaire métier autorisé",
+      "run_sql → service sécurisé et provenance",
+      "search_policies → quatre modes, UUID et citations"
+    ],
+    "note": "Validation réelle : neuf tables découvertes, 99 441 commandes, trois passages par mode. Backend Qdrant local persistant, pas serveur Docker."
+  },
+  {
+    "eyebrow": "09 / LangGraph",
+    "title": "Une orchestration bornée.",
+    "subtitle": "State typé, nœuds, conditions, reducers et compilation.",
+    "kind": "steps",
+    "items": [
+      "Classifier → planifier → appeler MCP",
+      "Vérifier les résultats → synthétiser → valider les preuves",
+      "Historique borné • outils limités • erreurs distinctes des abstentions"
+    ],
+    "note": "Les scénarios Groq finaux DOCUMENTARY, ANALYTICS et HYBRID ont abouti. Ce sont des démonstrations ponctuelles, pas une accuracy mesurée."
+  },
+  {
+    "eyebrow": "10 / Interface",
+    "title": "Une application, cinq regards.",
+    "subtitle": "Parcours réel à montrer dans Streamlit.",
+    "kind": "routes",
+    "items": [
+      "AI Assistant : chat, SQL et citations",
+      "Business Analytics : agrégats réels et Plotly",
+      "Document Explorer : versions et passages",
+      "Agent Monitoring : outils et latence",
+      "Evaluation Dashboard : résultats réels ou « Non évalué »"
+    ],
+    "note": "AppTest couvre les cinq pages et le serveur répond 200. La vérification visuelle native reste à faire ; cette diapositive n’est pas une capture de l’interface."
+  },
+  {
+    "eyebrow": "11 / Benchmarking",
+    "title": "Mesurer après validation des références.",
+    "subtitle": "Les outils sont prêts ; les annotations ne sont pas encore approuvées.",
+    "kind": "split",
+    "items": [
+      "R09 : 50 questions, 63 qrels, 30 développement / 20 test, 25 FR / 25 EN",
+      "20 cas agent candidats : SQL, hybride et hors périmètre",
+      "Recall / MRR / nDCG • factualité • SQL / routage • accord humain / juge"
+    ],
+    "note": "Aucune métrique scientifique disponible. Figer les paramètres sur développement, réserver test, autoriser un nouveau budget avant les campagnes API."
+  },
+  {
+    "eyebrow": "12 / Résultats et limites",
+    "title": "378 tests. Aucun score inventé.",
+    "subtitle": "Des preuves techniques mesurées, une clôture scientifique ouverte.",
+    "kind": "evidence",
+    "items": [
+      "Ruff, pip check, intégrité SQLite : valides",
+      "MCP, modèles, retrieval et scénarios Groq : exécutés en réel localement",
+      "20/20 appels autorisés consommés • Qdrant Server non validé",
+      "Revue humaine, benchmarks et vérification visuelle : restent à faire"
+    ],
+    "note": "Ne pas présenter les tests comme des questions métier réussies. Les premiers échecs ont conduit à des corrections de tokens, SQL et orchestration ; ils sont conservés."
+  },
+  {
+    "eyebrow": "13 / Conclusion et démonstration",
+    "title": "Une réponse doit pouvoir se vérifier.",
+    "subtitle": "Document → SQL → hybride → hors périmètre → outils → évaluation.",
+    "kind": "cover",
+    "items": [
+      "Démonstration sans API disponible",
+      "Rapport, code, tests, runners et preuves livrés",
+      "Prochaine étape : revue humaine puis expériences finales"
+    ],
+    "note": "Ouvrir http://127.0.0.1:8501. Laisser Groq désactivé. En cas de panne, présenter les preuves comme une exécution enregistrée. Aucun push n’a été réalisé."
+  }
+]
