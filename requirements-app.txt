@@ -1,0 +1,2 @@
+# Full application extras; model weights and API calls remain explicit.
+-e .[dev,documents,vector-tests,generation,retrieval,sparse,agent,ui,evaluation]

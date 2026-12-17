@@ -1,3 +1,2 @@
 # Offline development, documents and provider adapter; no embedding models.
 -e .[dev,documents,vector-tests,generation]
-# Later, after milestone validation: python -m pip install -e ".[ai,dev]"
