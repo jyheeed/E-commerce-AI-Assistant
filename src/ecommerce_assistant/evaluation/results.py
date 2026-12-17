@@ -74,7 +74,7 @@ class RetrievalEvaluationReport(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
     dataset_id: str
-    split: Literal["development"] = "development"
+    split: Literal["development", "test"] = "development"
     cutoffs: tuple[int, ...] = EVALUATION_CUTOFFS
     validated_question_ids: tuple[str, ...]
     answerable_questions: int = Field(ge=0)
@@ -93,7 +93,7 @@ class RetrievalEvaluationReport(BaseModel):
     reranker_candidates: int | None = Field(default=None, ge=1)
     rewrite_model: str | None = None
     execution_kind: Literal["fixture", "real"] = "fixture"
-    validation_status: Literal["UNVERIFIED", "MEASURED_DEVELOPMENT"] = "UNVERIFIED"
+    validation_status: Literal["UNVERIFIED", "MEASURED_DEVELOPMENT", "MEASURED_TEST"] = "UNVERIFIED"
     methods: tuple[MethodEvaluation, ...]
     queries: tuple[QueryEvaluation, ...] = ()
     run_metadata: dict[str, Any] = Field(default_factory=dict)

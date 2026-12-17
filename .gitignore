@@ -38,3 +38,6 @@ benchmarks/results/**
 .vscode/
 Thumbs.db
 .DS_Store
+
+# Human-review originals are retained locally, never silently overwritten
+*.before-human-review

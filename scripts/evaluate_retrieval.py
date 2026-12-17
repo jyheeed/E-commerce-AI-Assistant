@@ -5,8 +5,6 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from qdrant_client import QdrantClient
-
 from ecommerce_assistant.config import Settings
 from ecommerce_assistant.embeddings.dense import SentenceTransformerEmbedder
 from ecommerce_assistant.embeddings.sparse import FastEmbedSparseEmbedder
@@ -34,6 +32,9 @@ def main() -> int:
     parser.add_argument("--allow-rewrite-api", action="store_true")
     parser.add_argument("--evaluate-abstention", action="store_true")
     parser.add_argument("--allow-generation-api", action="store_true")
+    parser.add_argument("--split", choices=("development", "test"), default="development")
+    parser.add_argument("--frozen-config", type=Path)
+    parser.add_argument("--local-path", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--cutoffs", type=int, nargs="+", default=[1, 3, 5, 10])
     parser.add_argument("--context-k", type=int, default=5)
@@ -45,7 +46,11 @@ def main() -> int:
     # Refuse unreviewed data before Qdrant client creation, model load or any API call.
     try:
         load_development_cases(
-            args.data_dir, args.manifest, args.registry, require_all_validated=True
+            args.data_dir,
+            args.manifest,
+            args.registry,
+            require_all_validated=True,
+            split=args.split,
         )
     except ValueError as error:
         parser.error(str(error))
@@ -54,12 +59,12 @@ def main() -> int:
     )
     if output.exists():
         parser.error("Output directory already exists; choose a fresh run directory")
-    settings = Settings()
-    client = QdrantClient(
-        url=str(settings.qdrant_url),
-        timeout=settings.qdrant_timeout_seconds,
-        check_compatibility=False,
-    )
+    if args.split == "test" and args.frozen_config is None:
+        parser.error("Final test evaluation requires --frozen-config from development")
+    settings = Settings(qdrant_local_path=args.local_path)
+    from ecommerce_assistant.services import qdrant_client
+
+    client = qdrant_client(settings)
     try:
         service = PolicyRetrievalService(
             DensePolicyIndex(
@@ -103,6 +108,8 @@ def main() -> int:
             require_all_validated=True,
             cutoffs=tuple(args.cutoffs),
             planned_context_k=args.context_k,
+            split=args.split,
+            frozen_configuration=args.frozen_config,
             abstention_evaluator=abstention_evaluator,
         )
         export_evaluation(report, output)

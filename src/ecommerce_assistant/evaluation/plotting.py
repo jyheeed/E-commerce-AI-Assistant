@@ -16,9 +16,9 @@ def load_measured_report(input_dir: Path) -> RetrievalEvaluationReport:
     if (
         metadata.get("export_status") != "complete"
         or metadata.get("execution_kind") != "real"
-        or metadata.get("validation_status") != "MEASURED_DEVELOPMENT"
+        or metadata.get("validation_status") not in {"MEASURED_DEVELOPMENT", "MEASURED_TEST"}
         or report.execution_kind != "real"
-        or report.validation_status != "MEASURED_DEVELOPMENT"
+        or report.validation_status not in {"MEASURED_DEVELOPMENT", "MEASURED_TEST"}
         or any(q.status == "error" for q in report.queries)
     ):
         raise ValueError("Performance plots require a complete measured real run, never fixtures")

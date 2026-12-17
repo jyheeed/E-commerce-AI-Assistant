@@ -74,6 +74,10 @@ def collect_run_metadata(
         "langchain-core",
         "langchain-groq",
         "groq",
+        "mcp",
+        "langgraph",
+        "sqlglot",
+        "streamlit",
     ):
         try:
             packages[name] = version(name)
@@ -81,6 +85,8 @@ def collect_run_metadata(
             packages[name] = None
     sources = list((root / "src/ecommerce_assistant").rglob("*.py")) + [
         root / "scripts/evaluate_retrieval.py",
+        root / "scripts/evaluate_generation.py",
+        root / "scripts/evaluate_agent.py",
         root / "scripts/plot_retrieval_results.py",
     ]
     return {

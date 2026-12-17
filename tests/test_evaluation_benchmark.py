@@ -305,7 +305,7 @@ def test_cli_blocks_pending_annotations_before_client_or_exports(
 
     data, manifest, registry, _, _ = _evaluation_data(tmp_path, policy_sources, validated=False)
     client = Mock(side_effect=AssertionError("No client before review"))
-    monkeypatch.setattr(evaluate_retrieval, "QdrantClient", client)
+    monkeypatch.setattr("ecommerce_assistant.services.qdrant_client", client)
     monkeypatch.setattr(
         "sys.argv",
         [

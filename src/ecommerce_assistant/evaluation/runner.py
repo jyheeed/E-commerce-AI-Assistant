@@ -1,6 +1,7 @@
 """Human-reviewed development benchmarking; test data never enters parameter selection."""
 
 import hashlib
+import json
 from collections.abc import Callable
 from pathlib import Path
 from time import perf_counter
@@ -46,6 +47,7 @@ def load_development_cases(
     registry_path: Path,
     *,
     require_all_validated: bool = False,
+    split: Literal["development", "test"] = "development",
 ) -> tuple[QuestionsFile, QrelsFile, tuple[QuestionRecord, ...], int]:
     """Validate references, then select only fully reviewed development questions."""
     validate_dataset(data_dir, manifest_path, registry_path)
@@ -60,7 +62,7 @@ def load_development_cases(
     statuses: dict[str, list[str]] = {}
     for qrel in qrels.qrels:
         statuses.setdefault(qrel.question_id, []).append(qrel.human_review_status)
-    development = [q for q in questions.questions if q.split == "development"]
+    development = [q for q in questions.questions if q.split == split]
     validated = tuple(
         q
         for q in development
@@ -69,12 +71,10 @@ def load_development_cases(
         and all(s == "HUMAN_VALIDATED" for s in statuses.get(q.question_id, []))
     )
     if not validated:
-        raise ValueError(
-            "No fully human-validated development questions are available for evaluation"
-        )
+        raise ValueError(f"No fully human-validated {split} questions are available for evaluation")
     excluded = len(development) - len(validated)
     if require_all_validated and excluded:
-        raise ValueError("All development annotations must be human validated")
+        raise ValueError(f"All {split} annotations must be human validated")
     return questions, qrels, validated, excluded
 
 
@@ -134,12 +134,18 @@ def run_retrieval_evaluation(
     abstention_evaluator: Callable[[str, PolicySearchResponse], str] | None = None,
     clock: Callable[[], float] | None = None,
     execution_parameters: dict | None = None,
+    split: Literal["development", "test"] = "development",
+    frozen_configuration: Path | None = None,
 ) -> RetrievalEvaluationReport:
     """Search once at maximum supported K; slice the same ranked list for all cutoffs.
 
     Technical failures are exported and excluded from ranking averages, with counts.
     No retrieval-empty heuristic is treated as a generative abstention.
     """
+    if split not in {"development", "test"}:
+        raise ValueError("Unknown evaluation split")
+    if split == "test" and frozen_configuration is None:
+        raise ValueError("Final test evaluation requires frozen measured development configuration")
     if execution_kind not in {"fixture", "real"}:
         raise ValueError("execution_kind must be fixture or real")
     if not variants or len(set(variants)) != len(variants):
@@ -159,7 +165,11 @@ def run_retrieval_evaluation(
     ):
         raise ValueError("Invalid reranker candidate budget")
     questions_file, qrels_file, validated, excluded = load_development_cases(
-        data_dir, manifest_path, registry_path, require_all_validated=require_all_validated
+        data_dir,
+        manifest_path,
+        registry_path,
+        require_all_validated=require_all_validated,
+        split=split,
     )
     qrels_by_question: dict[str, dict[str, int]] = {}
     for qrel in qrels_file.qrels:
@@ -178,10 +188,48 @@ def run_retrieval_evaluation(
         "require_all_validated": require_all_validated,
         "execution": execution_parameters or {},
     }
+    if split == "test":
+        frozen_bytes = frozen_configuration.read_bytes()
+        frozen = json.loads(frozen_bytes)
+        if (
+            frozen.get("split") != "development"
+            or frozen.get("execution_kind") != "real"
+            or frozen.get("validation_status") != "MEASURED_DEVELOPMENT"
+        ):
+            raise ValueError("Frozen configuration must come from a measured development run")
+        expected = frozen.get("parameters", {})
+        for key in (
+            "variants",
+            "cutoffs",
+            "planned_context_k",
+            "rrf",
+            "reranker_candidates",
+            "execution",
+        ):
+            if json.dumps(expected.get(key), sort_keys=True) != json.dumps(
+                parameters.get(key), sort_keys=True
+            ):
+                raise ValueError("Test configuration differs from frozen development parameters")
+        metadata["frozen_configuration_sha256"] = hashlib.sha256(frozen_bytes).hexdigest()
+    metadata["evaluation_split"] = split
     timer = clock or perf_counter
     records: list[QueryEvaluation] = []
     methods = []
     provenance: dict = {}
+    if split == "test":
+        if (
+            frozen.get("dataset_id") != questions_file.dataset_id
+            or frozen.get("corpus_snapshot") != expected_corpus
+            or frozen.get("annotation_sha256") != metadata["annotation_sha256"]
+        ):
+            raise ValueError("Final test corpus or annotations differ from frozen development")
+        provenance.update(
+            {
+                name: frozen[name]
+                for name in ("dense_snapshot", "sparse_snapshot")
+                if frozen.get(name) is not None
+            }
+        )
     answerable_count = sum(q.answerability == "answerable" for q in validated)
     for variant in variants:
         reranked = variant.startswith("hybrid_reranked")
@@ -338,7 +386,10 @@ def run_retrieval_evaluation(
     if hashlib.sha256(manifest_path.read_bytes()).hexdigest() != metadata["manifest_sha256"]:
         raise ValueError("Source manifest changed during evaluation")
     measured = (
-        execution_kind == "real" and not excluded and not any(q.status == "error" for q in records)
+        execution_kind == "real"
+        and not excluded
+        and any(q.status == "success" for q in records)
+        and not any(q.status == "error" for q in records)
     )
     metadata.update(
         {
@@ -351,6 +402,7 @@ def run_retrieval_evaluation(
     )
     return RetrievalEvaluationReport(
         dataset_id=questions_file.dataset_id,
+        split=split,
         cutoffs=cutoffs,
         validated_question_ids=tuple(q.question_id for q in validated),
         answerable_questions=answerable_count,
@@ -362,7 +414,9 @@ def run_retrieval_evaluation(
         rrf_constant=config.rrf_constant,
         reranker_candidates=reranker_candidates,
         execution_kind=execution_kind,
-        validation_status="MEASURED_DEVELOPMENT" if measured else "UNVERIFIED",
+        validation_status=("MEASURED_TEST" if split == "test" else "MEASURED_DEVELOPMENT")
+        if measured
+        else "UNVERIFIED",
         methods=tuple(methods),
         queries=tuple(records),
         run_metadata=metadata,
@@ -387,7 +441,7 @@ def run_indexed_retrieval_evaluation(
             "rewrite_timeout_seconds": service.rewriter.settings.rewrite_timeout_seconds,
             "rewrite_strategy": "extractive_additive",
             "rewrite_max_calls": 1,
-            "rewrite_max_tokens": 256,
+            "rewrite_max_tokens": 512,
             "rewrite_temperature": 0,
             "generation": {
                 "model": service.rewriter.settings.groq_model,
