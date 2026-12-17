@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     rag_context_max_chars: int = Field(default=12000, ge=256, le=100000)
     rag_diagnostics_enabled: bool = False
     qdrant_url: HttpUrl = HttpUrl("http://localhost:6333")
+    qdrant_local_path: Path | None = None
+    mcp_timeout_seconds: float = Field(default=90, gt=0, le=300)
     qdrant_collection: str = Field(default="synthetic_policies", pattern=r"^[a-z][a-z0-9_]{0,63}$")
     qdrant_timeout_seconds: float = Field(default=30, gt=0)
     dense_model: str = Field(default="sentence-transformers/all-MiniLM-L6-v2", min_length=1)
